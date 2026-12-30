@@ -1,0 +1,95 @@
+\documentclass[11pt,openany]{book}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt,parsep=0pt}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdftitle={Knot Theory: Geometry, Algebra and Computation}}
+\raggedbottom
+\makeatletter
+\def\@makechapterhead#1{\vspace*{18\p@}{\parindent\z@\raggedright\normalfont
+  \ifnum\c@secnumdepth>\m@ne\if@mainmatter\large\bfseries\@chapapp\space\thechapter\par\nobreak\vskip 10\p@\fi\fi
+  \interlinepenalty\@M\huge\bfseries #1\par\nobreak\vskip 22\p@}}
+\def\@makeschapterhead#1{\vspace*{18\p@}{\parindent\z@\raggedright\normalfont
+  \interlinepenalty\@M\huge\bfseries #1\par\nobreak\vskip 22\p@}}
+\makeatother
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Worked example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newcommand{\unknot}{U}
+\newcommand{\objectives}[1]{\noindent\textbf{Learning goals.} #1\par\medskip}
+\newcommand{\exercises}{\section*{Exercises}\addcontentsline{toc}{section}{Exercises}}
+\input{figures/diagrams}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.95in}
+{\Huge\bfseries Knot Theory\par}
+\vspace{0.15in}
+{\Large Geometry, Algebra, and Computation\par}
+\vspace{0.4in}
+{\large An Undergraduate Textbook\par}
+\vspace{0.9in}
+\begin{tabular}{cc}
+\ClosedBraid{2}{3}{1,1,1}&\ClosedBraid{3}{4}{1,-2,1,-2}\\[0.25in]
+Trefoil & Figure-eight
+\end{tabular}
+\vfill
+{\large First draft edition\par}
+December 2026
+\end{titlepage}
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+What can a polynomial tell us about a loop of string? How can a two-dimensional picture retain information about an object in three dimensions? Knot theory offers an unusually concrete route into rigorous mathematics. Its basic examples can be made with string, yet its invariants reach into linear algebra, groups, topology, and computation.
+
+This book is designed for a one-semester undergraduate course, especially for mathematics and computer science students who have completed introductory proof writing and linear algebra. Abstract algebra is useful but not required at the outset; Appendix A develops the algebra used later. Chapters 1--12 are the core. Chapters 13--16 are extensions, projects, and applications. The text builds original examples and diagrams rather than reproducing material from other books. Its approach is informed by the accessible exposition of Adams \cite{adams} and Livingston \cite{livingston}, the lecture notes of Roberts \cite{roberts}, and the deeper reference books of Lickorish and Cromwell \cite{lickorish,cromwell}. The companion Python programs require only the standard library.
+
+At each stage distinguish three things: the knot itself, a diagram representing it, and a number or polynomial computed from that diagram. The hardest part of designing an invariant is showing that the third object does not depend on the choice of the second.
+
+\section*{How to use the book}
+A typical 14-week plan is: weeks 1--2 (Chapters 1--3); weeks 3--4 (4--5); week 5 (6); weeks 6--7 (7--8); week 8 (9); weeks 9--10 (10--11); week 11 (12--13); week 12 (14); week 13 (15--16); week 14 (project presentations and synthesis). For a course without abstract algebra, postpone the knot group and use the appendix as preparation. Exercises mix drawing, calculation, proof, and experiments. Selected solutions are provided; attempting the problems first is strongly encouraged.
+
+\section*{Conventions}
+We study tame (for example, smooth or piecewise-linear) knots and links in oriented three-dimensional space, or equivalently in its one-point compactification $S^3$. Knot types are ambient-isotopy classes, not merely projections. In downward-oriented braid diagrams $\sigma_i$ denotes the crossing where the strand in position $i$ passes over its right neighbor; this has positive sign. The right-handed trefoil is the closure of $\sigma_1^3$. Our Jones convention is $t=A^{-4}$; the unknot has polynomial $1$. For a knot the Alexander polynomial is given up to multiplication by $\pm t^k$ until normalized. Different references may use inverse variables and opposite crossing signs.
+\tableofcontents
+\mainmatter
+\part{Geometry and diagrammatic topology}
+\include{chapters/01-knots}
+\include{chapters/02-diagrams}
+\include{chapters/03-classification}
+\include{chapters/04-links}
+\part{Algebraic and geometric invariants}
+\include{chapters/05-colorings}
+\include{chapters/06-braids}
+\include{chapters/07-surfaces}
+\include{chapters/08-groups}
+\include{chapters/09-alexander}
+\include{chapters/10-jones}
+\include{chapters/11-alternating}
+\include{chapters/12-symmetry}
+\part{Further directions and experiments}
+\include{chapters/13-homfly}
+\include{chapters/14-geometry}
+\include{chapters/15-computation}
+\include{chapters/16-applications}
+\appendix
+\include{appendices/algebra}
+\include{appendices/solutions}
+\include{appendices/glossary}
+\backmatter
+\include{references}
+\end{document}

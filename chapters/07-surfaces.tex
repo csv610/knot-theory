@@ -1,0 +1,73 @@
+\chapter{Seifert Surfaces and Genus}
+\label{ch:surfaces}
+\objectives{Build orientable spanning surfaces, calculate Euler characteristic and genus, and separate a diagram-dependent upper bound from an invariant.}
+
+\section{Surfaces as witnesses}
+A Seifert surface for an oriented knot $K$ is a compact, connected, orientable surface embedded in $S^3$ with oriented boundary $K$. The orientation induced on its boundary is the prescribed knot orientation. A disk is a Seifert surface for the unknot. A once-punctured torus can serve as a Seifert surface for the trefoil.
+
+For a compact connected orientable surface with $b$ boundary components and $g$ handles, the Euler characteristic is
+\[
+\chi=2-2g-b.
+\]
+A disk has $(g,b,\chi)=(0,1,1)$, an annulus $(0,2,0)$, and a torus with one disk removed $(1,1,-1)$. This formula follows from the classification of compact orientable surfaces: a closed genus-$g$ surface has one vertex, $2g$ edges and one face in a polygonal cell model; removing $b$ open disks decreases $\chi$ by $b$.
+
+\section{Seifert's algorithm}
+Given an oriented diagram, smooth every crossing to connect an incoming endpoint to an outgoing endpoint without crossing, preserving the local orientation. The result is a collection of disjoint oriented circles, called Seifert circles. For downward oriented braid crossings, smoothing means making both strands vertical.
+\begin{figure}[ht]
+\centering
+\PositiveCross\quad $\longrightarrow$\quad \VerticalSmooth
+\caption{The orientation-preserving smoothing at a positive downward braid crossing (arrows on the two strands continue downward).}
+\end{figure}
+\begin{enumerate}
+\item Perform every oriented smoothing; count $s$ Seifert circles.
+\item Span the circles by disjoint disks, using different heights when they are nested.
+\item At each original crossing attach a narrow half-twisted band between the appropriate disk boundaries; choose the twist to restore the original over-under information.
+\end{enumerate}
+The orientations of the disks and bands fit together because the smoothing respects orientation. The boundary of the resulting surface is the original link. For a knot the constructed surface is connected: each disk or band is associated with boundary strands and the boundary is connected.
+
+\begin{theorem}[Seifert]
+Every oriented tame knot has a Seifert surface.
+\end{theorem}
+\begin{proof}
+Take any oriented diagram and perform the disk-and-band construction. Move disks to disjoint heights, and keep bands in mutually disjoint small crossing neighborhoods with suitable connecting portions. This produces an embedded orientable surface with the prescribed boundary. The diagram can be recovered along its boundary, proving the claim.
+\end{proof}
+
+\section{Computing the genus of a diagram surface}
+Starting with $s$ disks gives Euler characteristic $s$. Each band is a one-handle and lowers $\chi$ by one. For a knot diagram with $c$ crossings the constructed surface therefore has
+\[
+s-c=1-2g(D),\qquad g(D)=\frac{c-s+1}{2}.
+\]
+For a connected Seifert surface of an $m$-component link the corresponding formula is $(2-m-s+c)/2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.9cm]
+\filldraw[fill=blue!12,draw=blue!70!black] (0,0) ellipse (.48 and 1.65);
+\filldraw[fill=blue!12,draw=blue!70!black] (3,0) ellipse (.48 and 1.65);
+\foreach \y in {-1,0,1}{
+\filldraw[fill=orange!35,draw=orange!75!black] (.38,\y-.12) .. controls (1.25,\y-.35) and (1.7,\y+.35) .. (2.62,\y+.12)
+--(2.62,\y-.12)..controls (1.7,\y-.35) and (1.25,\y+.35)..(.38,\y+.12)--cycle;
+}
+\node at (0,1.98) {disk};\node at (3,1.98) {disk};\node at (1.5,-1.95) {three bands};
+\end{tikzpicture}
+\caption{A schematic disk-band model for a trefoil Seifert surface: two disks and three half-twisted bands. The ribbon drawing records the attachments; the prescribed half twists are realized in three dimensions.}
+\end{figure}
+
+\begin{example}
+Smoothing the three crossings of the trefoil braid gives two circles. Thus $\chi=2-3=-1$ and $g(D)=1$. Smoothing the four crossings of the figure-eight braid gives three circles, again $g(D)=1$. Since neither knot is trivial (the figure-eight is shown nontrivial by its Alexander polynomial), neither bounds a disk in $S^3$; both have genus one.
+\end{example}
+
+\section{Minimal genus}
+The knot genus $g(K)$ is the minimum genus over all Seifert surfaces. Seifert's algorithm gives an upper bound, not necessarily a minimum for arbitrary diagrams. A knot bounding an embedded disk in $S^3$ is the unknot, as a neighborhood of the disk exhibits a standard unknotted boundary. Therefore nontrivial knots have $g(K)\geq1$. Schubert's theorem states $g(K\#J)=g(K)+g(J)$; the easy upper bound comes from joining surfaces by a band, while the lower bound requires a decomposition argument.
+
+Later the breadth of the Alexander polynomial satisfies $\operatorname{breadth}\Delta_K\leq2g(K)$, giving a useful lower bound. Whenever a computed surface meets this bound, we have determined the true genus.
+
+\exercises
+\begin{enumerate}
+\item Compute $\chi$ for a genus-three surface with two boundary components.
+\item For a connected Seifert surface with $s=5,c=10,b=1$, find the genus.
+\item Explain why the surface formula gives an integer for a knot diagram.
+\item Compute the genus upper bound from the positive braid $(\sigma_1\sigma_2)^4$.
+\item Using two copies of the trefoil surface, construct a surface for the granny knot and determine its genus using genus additivity.
+\item Draw an oriented smoothing of a crossing whose strands point in opposite directions.
+\end{enumerate}

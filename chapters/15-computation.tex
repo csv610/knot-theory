@@ -1,0 +1,63 @@
+\chapter{Computational Knot Theory}
+\label{ch:compute}
+\objectives{Use reproducible encodings, build exact state-sum calculations, test Reidemeister and Markov invariance, and interpret computational evidence with appropriate limits.}
+
+\section{Encodings are data, not invariants}
+Pictures are useful to humans but difficult for software. A braid word is unambiguous once strand count, sign convention and direction of reading are fixed. For example the figure-eight is encoded by $n=3$ and word $[1,-2,1,-2]$. Planar diagram codes instead record the cyclic order and incident edge labels at each crossing; signed Gauss or Dowker--Thistlethwaite codes record encounters along oriented components. Not every arbitrary word of crossing labels realizes a classical planar knot diagram. Never compare two encodings as if different encodings necessarily meant different knots.
+
+\section{Counting components and colorings}
+Start the top labels at $0,1,\ldots,n-1$. Read each braid letter; swap the two adjacent labels, ignoring sign. At the bottom calculate the cycles of the permutation. This gives the component count in $O(n+c)$ time for $c$ letters.
+For Fox colorings, track values from top to bottom. A positive crossing sends the left and right input values $(a,b)$ to $(2a-b,a)$, since the left arc passes over and the underarc emerges at the left. A negative crossing sends $(a,b)$ to $(b,2b-a)$. These maps are mutual inverses. A closed braid coloring has equal bottom and top values at each position. Over $\F_p$ the resulting linear map $T$ gives the homogeneous system $(T-I)v=0$; the number of solutions is $p^{n-\operatorname{rank}(T-I)}$. Our companion code enumerates top assignments for small braids, with the rank formulation offered as a faster exercise.
+
+\section{Implementing the bracket using disjoint sets}
+For each level of an $n$-strand braid with $c$ letters, create $n$ vertices. A vertex has index $(\text{row},\text{position})$. At crossing level $r$, the two involved positions are $i,i+1$. In a vertical smoothing connect each top vertex to the one directly below. In a horizontal smoothing connect the two top vertices and separately the two bottom vertices. Uninvolved positions always connect vertically. Finally join each bottom vertex with its corresponding top vertex.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.85cm]
+\foreach \x in {0,1,2}{\foreach \y in {0,-1,-2}{\fill[blue!65!black](\x,\y) circle(.055);}}
+\draw[thick,blue!65!black](0,0)--(0,-1);\draw[thick,blue!65!black](1,0)--(1,-1);\draw[thick,blue!65!black](2,0)--(2,-1);
+\draw[thick,orange!70!black](0,-1)to[out=-40,in=-140](1,-1);
+\draw[thick,orange!70!black](0,-2)to[out=40,in=140](1,-2);
+\draw[thick,blue!65!black](2,-1)--(2,-2);
+\node at (3.1,-.5){vertical};\node at (3.1,-1.5){horizontal};
+\end{tikzpicture}
+\caption{A graph with three positions and two levels of smoothings. Closure edges (not drawn) join each bottom position to its top counterpart. Count graph components after adding them.}
+\end{figure}
+A disjoint-set data structure, also called union-find, maintains connected components using representative parent pointers. Union each pair of vertices joined by an edge. After completing the state, count distinct representatives to find $\ell(s)$. Store a Laurent polynomial as a dictionary mapping integer exponents to integer coefficients. When adding terms cancel those with coefficient zero. Multiply by $\delta=-A^2-A^{-2}$ repeatedly as needed. This avoids floating point and symbolic-library dependencies.
+
+The state-sum algorithm has $2^c$ states, each involving $O(nc)$ vertices and union operations. A complexity bound is roughly $O(2^c nc\,\alpha(nc))$ for union-find operations, in addition to polynomial arithmetic, where $\alpha$ is the inverse Ackermann function. This exact method is excellent for small examples but is not a scalable solution for arbitrary crossing counts.
+
+\section{Reproducible experiments}
+The repository contains \texttt{code/knotlab.py} and \texttt{code/test\_knotlab.py}. From its root run:
+\begin{verbatim}
+python3 code/knotlab.py jones 2 1 1 1
+python3 code/knotlab.py jones 3 1 -2 1 -2
+python3 code/knotlab.py colors 2 3 1 1 1
+python3 -m unittest discover -s code -v
+\end{verbatim}
+The first command reports the trefoil as exponents in $A$ and in $t$; the second gives the figure-eight. The third counts trefoil colorings modulo three (expect nine). The tests compare expected exact coefficients, braid relations, cancellation, stabilization, mirror substitution and component counts. A test passing many examples is evidence of correct implementation, not a proof of a mathematical theorem.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Braid & Jones polynomial\\\midrule
+$\sigma_1$ & $1$\\
+$\sigma_1^3$ & $t+t^3-t^4$\\
+$(\sigma_1\sigma_2^{-1})^2$ & $t^2-t+1-t^{-1}+t^{-2}$\\
+$\sigma_1^2$ & $-t^{1/2}-t^{5/2}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A small algorithmic checklist}
+Validate strand count and generator range; make the meaning of signs explicit; test a zero-crossing diagram; retain exact arithmetic; report conventions when comparing with external data. For a new diagram compute orientation and component count before interpreting a link as a knot. If two state sums match, report only that the invariant matches. If a search to simplify a knot fails within a move limit, report uncertainty rather than declaring it nontrivial.
+
+\exercises
+\begin{enumerate}
+\item Explain why graph component count equals state circle count even when several vertices belong to the same geometric segment.
+\item Predict the raw number of states for a braid of 12 crossings and for 24 crossings.
+\item Use the program to compare a braid and its reflection, and verify how the output exponents change.
+\item Generate all length-four words in $B_3$ and classify their closures by number of components and Jones polynomial. Which bins might contain different knot types?
+\item Add a test for an identity braid on three strands, whose bracket equals $\delta^2$.
+\item Implement Gaussian elimination modulo a prime and compare with brute-force coloring counts; report the difference in runtime.
+\end{enumerate}

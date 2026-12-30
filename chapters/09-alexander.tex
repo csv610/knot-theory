@@ -1,0 +1,88 @@
+\chapter{Constructing the Alexander Polynomial}
+\label{ch:alexander}
+\objectives{Construct a Seifert matrix, calculate an Alexander polynomial by a determinant, normalize it, and use it to bound genus and detect colorability.}
+
+\section{From geometry to a polynomial}
+An invariant such as the determinant sends a knot to one integer. Could we retain more of the algebra by introducing a formal variable? The Alexander polynomial does this. James W. Alexander introduced it in 1928 \cite{alexander}. Here we use a later surface-based construction, which has particularly clear links to the geometry studied in Chapter~\ref{ch:surfaces}.
+
+Choose an oriented Seifert surface $F$ of genus $g$. Its first homology group $H_1(F;\Z)$ is a free abelian group of rank $2g$; informally a homology class records signed circulation around the holes of the surface. Choose oriented closed curves representing a basis $a_1,\ldots,a_{2g}$. Push the first curve slightly off the surface in the positive normal direction, calling the disjoint copy $a_i^+$. The linking number of $a_i^+$ with $a_j$ is well defined even if the original two basis curves intersect on $F$.
+\begin{definition}
+The Seifert matrix $V$ is the integer matrix with entries
+\[
+V_{ij}=\lk(a_i^+,a_j).
+\]
+The Alexander polynomial of the knot is represented by
+\[
+\Delta_K(t)\doteq\det(V-tV^{\mathsf T}),
+\]
+where $\doteq$ denotes equality up to multiplication by a unit $\pm t^k$ in $\Z[t,t^{-1}]$.
+\end{definition}
+The variable $t$ is formal; it does not represent time or a numerical measurement. A Laurent polynomial may have negative integer exponents. For genus zero, use the determinant of the empty matrix, namely $1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\filldraw[fill=blue!8,draw=blue!60!black](-2,-.6)--(1.5,-.6)--(2,.45)--(-1.5,.45)--cycle;
+\draw[red!70!black,line width=1.3pt, -{Stealth[length=3pt]}] (-.85,-.08) arc[start angle=180,end angle=530,x radius=.85,y radius=.3];
+\draw[orange!80!black,line width=1.3pt,dashed,-{Stealth[length=3pt]}](-.85,.7) arc[start angle=180,end angle=530,x radius=.85,y radius=.3];
+\draw[-{Stealth[length=3pt]},gray] (0,.07)--(0,.69);
+\node at (1.4,.9) {$a_i^+$};\node at (1.7,-.31) {$F$};\node at (-1.1,-.8) {$a_i$};
+\end{tikzpicture}
+\caption{A positive push-off moves a basis curve normal to a Seifert surface. The patch is schematic; actual linking is computed in the full embedded surface.}
+\end{figure}
+
+\section{How to fill a Seifert matrix}
+For a disk-and-band surface, choose loops running around a basis of cycles in the disk-band graph. Give each loop an orientation, trace one small positive push-off at a time, and count signed mixed crossings between the two disjoint curves. For a genus-one surface there are two basis curves and four linking computations. Diagonal entries record self-linking with the push-off; off-diagonal entries can differ because pushing a different curve changes the side of the intersection. In consistent conventions $V-V^{\mathsf T}$ represents the intersection pairing up to an overall sign. For a knot surface that pairing is unimodular, so $\det(V-V^{\mathsf T})=1$.
+
+A convenient construction of genus-one examples joins two twisted annuli (Hopf bands) along a square in which their core curves cross once. Choose a basis of the core circles; with one choice of order and normal, the diagonal linking entries are the signed twists of the annuli, and the off-diagonal pair is $0,-1$. Joining two equally positively twisted annuli yields a trefoil surface; joining oppositely twisted ones yields a figure-eight surface. These are standard disk-band models \cite{lickorish,cromwell}. Reversing the convention for both normal and ambient orientation may change matrix signs without changing the Alexander polynomial class.
+
+\section{Why the polynomial is an invariant}
+Changing the integral homology basis replaces $V$ by $PVP^{\mathsf T}$ for an integral unimodular matrix $P$. Then
+\[
+\det(P(V-tV^{\mathsf T})P^{\mathsf T})=(\det P)^2\det(V-tV^{\mathsf T}),
+\]
+which is unchanged. Changing the surface is subtler. A standard theorem states that Seifert matrices of the same oriented knot are S-equivalent: congruences and elementary enlargements or reductions (adding/removing a compatible handle pair) connect them. Elementary enlargements multiply the determinant by a Laurent unit. One such block enlargement appends two new generators with a hyperbolic coupling having entries $1,0$ in one direction and $0,1$ in the transpose; its determinant contribution after expanding along the new row and column is $t$ up to sign. The full S-equivalence theorem is stated here rather than proved; see \cite{lickorish,rolfsen}. This ensures independence of the chosen surface.
+
+\section{Calculation 1: the trefoil}
+Using the two positively twisted bands described above, take
+\[
+V=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\qquad
+V-tV^{\mathsf T}=\begin{pmatrix}1-t&t\\-1&1-t\end{pmatrix}.
+\]
+Expanding the $2\times 2$ determinant gives
+\[
+\Delta_{3_1}(t)\doteq(1-t)^2+t=1-t+t^2.
+\]
+Multiplying by $t^{-1}$ gives the symmetric normalization
+$\Delta_{3_1}(t)=t^{-1}-1+t$. The value at $1$ is $1$ and the value at $-1$ is $-3$. Therefore the determinant is $3$, confirming our coloring calculation without solving the crossing equations again.
+
+\section{Calculation 2: the figure-eight}
+For the opposite-band example use
+\[
+W=\begin{pmatrix}1&0\\-1&-1\end{pmatrix},\quad
+W-tW^{\mathsf T}=\begin{pmatrix}1-t&t\\-1&-1+t\end{pmatrix}.
+\]
+The determinant is $-(1-t)^2+t=-1+3t-t^2$. Thus the normalized polynomial is $3-t-t^{-1}$. Its value at $-1$ is $5$, and its nontriviality proves the figure-eight is not an unknot. These examples demonstrate the workflow: build surface, read signed linking entries, form $V-tV^{\mathsf T}$, take its determinant, normalize.
+
+\section{Symmetry and genus}
+For knots one can uniquely normalize $\Delta$ by the two conditions $\Delta(t^{-1})=\Delta(t)$ and $\Delta(1)=1$. Reciprocal symmetry follows from transposing $V-tV^{\mathsf T}$ and multiplying by $t^{2g}$. The value at one follows from the unimodular intersection form. Let breadth mean highest exponent minus lowest exponent with nonzero coefficient. A $2g\times2g$ determinant of linear polynomials has degree at most $2g$, and translating exponents does not change breadth:
+\[
+\operatorname{breadth}(\Delta_K)\leq 2g(K).
+\]
+Both the trefoil and figure-eight have breadth two, verifying their genus-one surfaces are minimal.
+
+\section{Other constructions, other uses}
+The abelianization homomorphism $G(K)\to\Z$ defines an infinite cyclic cover of the complement. Its first homology is a module over the Laurent polynomial ring, with $t$ acting as a deck transformation. The Alexander polynomial can also be obtained as an order of this module. Fox differential calculus gives a group-presentation method for computing a related matrix; deleting a column and taking suitable minors yields the same invariant class. These methods explain why a variable naturally appears: it records translations in the cyclic cover. They require algebraic topology beyond this course.
+
+The symmetric Alexander polynomial is unchanged by mirroring or reversing a knot. Connected sums multiply it because boundary-connecting surfaces gives a block diagonal Seifert matrix. It is not complete and does not detect every nontrivial knot. In particular a polynomial equal to $1$ gives no positive lower bound for genus.
+
+\exercises
+\begin{enumerate}
+\item Expand both determinant calculations independently. Verify their symmetry and normalization.
+\item Find the determinant and all primes permitting nonconstant Fox colorings for a knot with $\Delta(t)=3-t-t^{-1}$.
+\item From $V=\begin{pmatrix}2&0\\-1&1\end{pmatrix}$ compute $\det(V-tV^{\mathsf T})$ and its symmetric normalization. Verify its value at one.
+\item If $\Delta_K(t)=t^2-2t+3-2t^{-1}+t^{-2}$, what lower bound on genus do you obtain?
+\item Prove multiplicativity under connected sum using the block determinant.
+\item Explain why equality of Alexander polynomials of the right- and left-handed trefoils does not imply equivalence.
+\item Design an exact polynomial determinant routine and test it on both examples. Avoid floating-point coefficients.
+\end{enumerate}

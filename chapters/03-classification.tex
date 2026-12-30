@@ -1,0 +1,54 @@
+\chapter{Knot Families and Classification}
+\label{ch:classification}
+\objectives{Distinguish diagrams from knot types; use crossing number, connected sum, primeness, alternating diagrams, and unknotting number.}
+
+\section{Measuring complexity}
+Define $c(K)=\min_D c(D)$, the smallest number of crossings among diagrams of $K$. The minimum exists because a tame knot has some finite diagram and the nonnegative integers are well ordered. The crossing count in a particular diagram is only an upper bound. An invariant such as the span of the Jones polynomial may give a matching lower bound.
+A zero-crossing knot diagram is a simple closed planar curve, which represents the unknot. A one-crossing diagram can be simplified by a Type I move: one of the lobes bounds a disk with no other crossings. The trefoil has a three-crossing diagram, and we will verify minimality in Chapter~\ref{ch:alternating}.
+
+\section{Alternating and reduced diagrams}
+A diagram is alternating if, while following each component, one meets over-crossings and under-crossings alternately. A diagram is reduced if it contains no nugatory crossing, roughly a crossing visibly separable from the rest by a simple closed curve meeting the diagram only at that crossing. A reduced alternating diagram often exhibits the true complexity of the knot. Alternating is initially a property of diagrams; an alternating knot is one admitting an alternating diagram.
+
+\section{Connected sum}
+Given two oriented knots, remove a short open arc from each and connect the four endpoints by two parallel arcs without adding twists or crossings, respecting orientations. The result is the connected sum $K\#J$. The operation is well defined on oriented knot types, commutative and associative up to isotopy; the unknot is an identity.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line width=1.1pt,line cap=round,draw=blue!65!black]
+\draw (-1,.18) arc[start angle=12,end angle=348,radius=.85];
+\draw (1,-.18) arc[start angle=192,end angle=528,radius=.85];
+\draw (-1,.18)--(1,.18);\draw (-1,-.18)--(1,-.18);
+\node[draw=none] at (-1.79,0) {$K$};\node[draw=none] at (1.79,0) {$J$};
+\end{tikzpicture}
+\caption{Schematic connected sum: the two labeled lobes stand for the knotted portions; the connecting band joins their endpoints.}
+\end{figure}
+A nontrivial knot is prime when it cannot be expressed as the connected sum of two nontrivial knots. It is composite otherwise.
+\begin{theorem}[Prime decomposition, Schubert]
+Every nontrivial oriented tame knot in $S^3$ decomposes into a finite connected sum of prime knots, uniquely up to reordering and oriented knot equivalence of the factors.
+\end{theorem}
+The theorem is deeper than integer factorization despite the analogy. We will use it without proof. A composite of a trefoil with its mirror is called the square knot; a sum of two right-handed trefoils is the granny knot. These examples will reveal limits of several simple invariants.
+
+\section{Unknotting number}
+A crossing change exchanges the overstrand with the understrand. The unknotting number $u(K)$ is the minimum number of crossing changes needed to turn a diagram of $K$ into an unknot, where the minimum ranges over all diagrams. Every knot can be unknotted by finitely many changes: choose a basepoint and traverse the diagram, changing crossings so the first encounter is always over. The resulting descending diagram is unknotted, since the traversed strand can be lifted and straightened progressively.
+The trefoil has $u=1$: changing one letter in the braid word $\sigma_1^3$ to an inverse gives $\sigma_1\sigma_1^{-1}\sigma_1$, whose closure is an unknot. Nontriviality proves the lower bound.
+
+\section{Knots in a table}
+A knot table records distinct prime types at each minimal crossing number. In the usual notation the trefoil is $3_1$, the figure-eight $4_1$, the cinquefoil $5_1$ and the three-twist knot $5_2$. The indexing conventions for chirality and orientation vary, so a diagram or explicit code should accompany the entry. KnotInfo \cite{knotinfo} provides a searchable resource for comparing standard invariants, particularly useful for computational projects.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{cc}
+\ClosedBraid{2}{5}{1,1,1,1,1}&\ClosedBraid{2}{2}{1,1}\\
+Cinquefoil $T(2,5)$ & Hopf link $T(2,2)$
+\end{tabular}
+\caption{Closures of odd and even powers of the two-strand generator. Counting cycles of the induced permutation explains why one has one component and the other two.}
+\end{figure}
+
+\exercises
+\begin{enumerate}
+\item Show $c(K\#J)\leq c(K)+c(J)$ using diagrams. Why does this argument alone not prove equality?
+\item Explain why $u(K)=0$ if and only if $K$ is the unknot.
+\item Show that $u(K\#J)\leq u(K)+u(J)$.
+\item Draw a descending diagram with at least three crossings, and describe how it untangles.
+\item Compare the mirror of a connected sum with the connected sum of the mirrors.
+\item Look up the prime knots with at most five crossings in KnotInfo. Record their crossing numbers and genera, noting the convention used for mirrors.
+\end{enumerate}

@@ -1,0 +1,122 @@
+\chapter{Constructing the Jones Polynomial}
+\label{ch:jones}
+\objectives{Create a polynomial by resolving crossings, use the Kauffman bracket state sum, prove regular-isotopy invariance, correct writhe, and calculate knot polynomials by hand.}
+
+\section{A new idea: resolve every crossing}
+In Chapter~\ref{ch:alexander}, a polynomial emerged from a determinant. Here the strategy is different: every crossing is replaced by simpler pictures. Repeating this replacement produces only disjoint planar circles. We assign algebraic weights to each such outcome and combine them. Vaughan Jones discovered his polynomial through operator algebras \cite{jones}; Louis Kauffman's bracket \cite{kauffman} gives a direct diagrammatic construction accessible with elementary algebra.
+
+In a small disk label the corners northwest, northeast, southwest, southeast. At a positive downward braid crossing the overstrand runs from northwest to southeast. There are two ways to reconnect the four ends: vertically or horizontally. Our convention assigns weights $A$ and $A^{-1}$ respectively. For the opposite crossing interchange the weights.
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ccccc}
+\PositiveCross & $\longmapsto$ & $A\;$\VerticalSmooth & $+$ & $A^{-1}\;$\HorizontalSmooth\\[1em]
+\NegativeCross & $\longmapsto$ & $A^{-1}\;$\VerticalSmooth & $+$ & $A\;$\HorizontalSmooth
+\end{tabular}
+\caption{The local bracket recursion, depicted with oriented braid crossings solely to fix the convention. The two resulting smoothings are unoriented. Rotate the entire local picture to apply the rule elsewhere.}
+\end{figure}
+These symbols are not an equality of knots: they are a formal linear relation defining an algebraic quantity. The weighting is independent of assigning an orientation to the link.
+
+\section{Definition of the bracket}
+The Kauffman bracket $\br{D}\in\Z[A,A^{-1}]$ is specified as follows:
+\begin{enumerate}
+\item The bracket of one crossing-free circle is $1$.
+\item Adding a disjoint crossing-free circle multiplies the bracket by $\delta=-A^2-A^{-2}$.
+\item Resolve a crossing into its $A$- and $A^{-1}$-weighted smoothings and sum their brackets.
+\end{enumerate}
+A state $s$ is a complete choice of smoothing for all $c$ crossings. Let $a(s)$ and $b(s)$ count the $A$ and $A^{-1}$ choices. Let $\ell(s)$ count the circles after smoothing. Then
+\[
+\boxed{\br{D}=\sum_{s\in\{A,B\}^{c}} A^{a(s)-b(s)}\delta^{\ell(s)-1}.}
+\]
+This is the state sum, equivalent to applying the local rule recursively. The exponent $\ell(s)-1$ is important: a single circle has value one. The formula terminates after $2^c$ states and is independent of the order in which crossings are resolved. All cancellations are ordinary arithmetic in the Laurent polynomial ring.
+
+\section{Deriving the coefficients through Reidemeister moves}
+Consider two vertical strands (the tangle $I$), and the tangle $e$ which connects the two top ends to each other and the two bottom ends to each other. Stack tangles as multiplication. Removing a circle contributes $\delta$, giving $e^2=\delta e$. Our two crossing operators are
+\[
+R=A I+A^{-1}e,\qquad R^{-1}=A^{-1}I+Ae.
+\]
+Here the superscript will be justified by the calculation
+\[
+RR^{-1}=I+(A^2+A^{-2}+\delta)e=I.
+\]
+Thus the bracket is unchanged by Type II. This calculation also motivates the definition of $\delta$: the unwanted $e$ coefficient has to vanish.
+
+For three strands let $e_1,e_2$ act on adjacent pairs. The planar tangle relations are $e_i^2=\delta e_i$ and $e_1e_2e_1=e_1$, $e_2e_1e_2=e_2$. With $R_i=AI+A^{-1}e_i$ the difference
+$R_1R_2R_1-R_2R_1R_2$ expands to
+\[
+(A+A^{-1}\delta+A^{-3})(e_1-e_2)=0.
+\]
+This proves the braid-like Type III identity; the other variants follow by rotation, reflection and Type II cancellations. Distant strand operations commute. These algebraic identities amount to checking all local regular-isotopy moves.
+
+\section{Why writhe matters}
+At a positive curl, one resolution yields an additional circle and the other a straight strand. The bracket factor is $A\delta+A^{-1}=-A^3$. At a negative curl it is $A^{-1}\delta+A=-A^{-3}$. Thus the bracket alone is not an ambient-isotopy invariant.
+\begin{theorem}
+For an oriented link diagram $D$,
+\[
+f_D(A)=(-A^3)^{-w(D)}\br{D}
+\]
+is invariant under all oriented Reidemeister moves.
+\end{theorem}
+\begin{proof}
+Type II and III preserve both writhe and bracket. Type I of positive sign increases writhe by one and multiplies the bracket by $-A^3$; the correction multiplies by its reciprocal. Negative Type I likewise cancels. Planar isotopy preserves the construction, so Reidemeister's theorem applies.
+\end{proof}
+Substitute $A=t^{-1/4}$ into $f_D$ and call the result $V_L(t)$, the Jones polynomial in our convention. For knots it has integer powers of $t$; for links half-integer powers may occur. The unknot has polynomial $1$. We keep $A$ during exact computation to avoid fractions in exponents.
+
+\section{Complete worked example: positive trefoil}
+\begin{figure}[ht]
+\centering\ClosedBraid{2}{3}{1,1,1}
+\caption{The right-handed trefoil as a closure of three positive braid crossings. Each crossing can be smoothed in two ways, for eight states in total.}
+\end{figure}
+Use the tangle identity $e^2=\delta e$. Closing $I$ gives two circles and hence bracket $\delta$, while closing $e$ gives one circle and bracket $1$. In each state let $k$ be the number of horizontal ($A^{-1}$) smoothings. If $k=0$ there are two circles. If $k\geq1$, stacking $k$ copies of $e$ creates $k-1$ interior circles and one closure circle, for $k$ circles in total. There are $\binom3k$ such states.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$k$ & States & Circles & Power of $A$ & Contribution\\\midrule
+0 & 1 & 2 & 3 & $A^3\delta$\\
+1 & 3 & 1 & 1 & $3A$\\
+2 & 3 & 2 & $-1$ & $3A^{-1}\delta$\\
+3 & 1 & 3 & $-3$ & $A^{-3}\delta^2$\\\bottomrule
+\end{tabular}
+\end{center}
+Sum the final column, substitute $\delta$, and collect terms:
+\begin{align*}
+\br{D}&=A^3\delta+3A+3A^{-1}\delta+A^{-3}\delta^2\\
+&=(-A^5-A)+3A+(-3A-3A^{-3})\\
+&\quad +(A+2A^{-3}+A^{-7})\\
+&=-A^5-A^{-3}+A^{-7}.
+\end{align*}
+All three crossings are positive, so $w=3$. Normalize:
+\[
+f_D(A)=(-A^3)^{-3}(-A^5-A^{-3}+A^{-7})
+=A^{-4}+A^{-12}-A^{-16}.
+\]
+Finally substitute $A^{-4}=t$:
+\[
+\boxed{V_{3_1}(t)=t+t^3-t^4.}
+\]
+This differs from $V_U=1$, proving the trefoil nontrivial. For the mirror all bracket weights are exchanged ($A\leftrightarrow A^{-1}$) and writhe negates. Consequently the mirror polynomial is $t^{-1}+t^{-3}-t^{-4}$, proving the two trefoils inequivalent. Notice that the Alexander polynomial did not distinguish them.
+
+\section{Second example: Hopf link}
+Closing $(AI+A^{-1}e)^2$ gives
+\[
+\br{H}=A^2\delta+2+A^{-2}\delta=-A^4-A^{-4}.
+\]
+Since $w=2$, $f_H(A)=-A^{-2}-A^{-10}$, or $V_H(t)=-t^{1/2}-t^{5/2}$. A two-component unlink has polynomial $-t^{1/2}-t^{-1/2}$. Different values detect nontrivial linking in this example.
+
+\section{Skein relation and structural properties}
+Eliminating the non-oriented bracket smoothings gives the oriented skein relation
+\[
+t^{-1}V_{L_+}-tV_{L_-}=(t^{1/2}-t^{-1/2})V_{L_0}.
+\]
+Here $L_+$ and $L_-$ differ only by the indicated crossing sign, and $L_0$ is the orientation-preserving smoothing. The relation together with $V_U=1$ determines the invariant recursively (one can switch crossings toward a descending diagram while smoothing branches have fewer crossings). The Jones polynomial multiplies under connected sum of knots; the bracket state circles glue along one component, so the factor $\delta^{\ell-1}$ and writhe correction factorize. Reversing the orientation of a knot changes neither writhe nor its bracket. Mirrors invert the variable.
+
+\exercises
+\begin{enumerate}
+\item Explain why there are $2^c$ states for a $c$-crossing diagram; how many for $c=10$?
+\item Expand $R_1R_2R_1-R_2R_1R_2$ using the tangle relations given above.
+\item Compute the bracket and normalized polynomial of the closure of one positive two-strand crossing.
+\item Derive the bracket for the closure of $\sigma_1^4$ by grouping states by the number of horizontal smoothings.
+\item Compute the Jones polynomial for the mirror of the Hopf link.
+\item Compare the Jones polynomials of a square knot and a granny knot using multiplicativity; do they distinguish the two?
+\item Compute the Jones polynomial of the figure-eight using 16 states or the companion program, then verify that substituting $t^{-1}$ has no effect.
+\item Explain the difference between the raw bracket and the Jones invariant. What goes wrong if writhe is ignored?
+\end{enumerate}

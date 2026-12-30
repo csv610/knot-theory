@@ -1,0 +1,55 @@
+\chapter{Links and Linking Number}
+\label{ch:links}
+\objectives{Compute linking numbers, prove their invariance, and understand why pairwise linking is not a complete invariant.}
+\section{Multiple components}
+A link may have several unknotted components that cannot be moved apart. A split link has an embedded sphere in its complement separating a nonempty set of components from the others. An unlink is a union of circles bounding mutually disjoint disks. Every unlink with at least two components is split, but a split link can have individually knotted components.
+
+\section{Algebraic linking}
+For an oriented two-component link $L=K_1\cup K_2$, let $C_{12}$ consist only of crossings involving strands from different components.
+\begin{definition}
+The linking number is
+\[
+\lk(K_1,K_2)=\frac12\sum_{c\in C_{12}}\varepsilon(c).
+\]
+\end{definition}
+Self-crossings do not enter the sum. The factor of one half is essential: two closed curves in the plane in general position meet an even number of times (work modulo two, or count boundary entries and exits of regions). Consequently the signed sum is even.
+
+\begin{theorem}
+Linking number is invariant under oriented ambient isotopy.
+\end{theorem}
+\begin{proof}
+A Type I move changes only a self-crossing. For Type II, if both strands are in one component neither crossing contributes. If the strands are in different components, the two signs are opposite and cancel. Type III preserves which pairs of strands cross and their signs. Planar isotopy does not affect the sum. Reidemeister's theorem finishes the argument.
+\end{proof}
+
+\begin{example}[Hopf link]
+Consider the closure of $\sigma_1^2$. The strand permutation is the identity, so there are two components. Each crossing is between them and has sign $+1$. Hence $\lk=(1+1)/2=1$. Reversing one component gives $-1$. In particular the Hopf link is not split.
+\end{example}
+\begin{figure}[ht]
+\centering
+\begin{tabular}{cc}
+\ClosedBraid{2}{2}{1,1}&
+\begin{tikzpicture}[baseline=(current bounding box.center)]\draw[blue!65!black,line width=1.15pt](-.8,0) circle (.62);\draw[blue!65!black,line width=1.15pt](.8,0) circle (.62);\end{tikzpicture}\\
+$\lk=1$ & $\lk=0$
+\end{tabular}
+\caption{Hopf link with both braid components oriented downward, and a two-component unlink.}
+\end{figure}
+
+\section{Geometric interpretation}
+Span $K_1$ by an oriented surface $F_1$ (a Seifert surface), positioned transversely to $K_2$. Sum the signed points where $K_2$ pierces $F_1$; the orientation of the surface determines the sign at each intersection. This intersection number is $\lk(K_1,K_2)$ with consistent orientation conventions. Intuitively the second component winds algebraically around the first. A crossing change between different components changes linking number by exactly one in absolute value; a self-crossing change leaves it fixed.
+
+\section{Linking matrices and their limitations}
+For $m$ oriented components record the symmetric $m\times m$ matrix with $M_{ii}=0$ and $M_{ij}=\lk(K_i,K_j)$. For an unlabeled link the matrix is considered up to simultaneous row and column permutations. Reversing component $i$ multiplies its off-diagonal row and column entries by $-1$. For the Borromean rings every pair forms an unlink, so all three pairwise linking numbers vanish, but the full three-component link is not an unlink. Thus pairwise linking does not capture higher-order linking. The closure of $(\sigma_1\sigma_2^{-1})^3$ represents the Borromean rings.
+\begin{figure}[ht]
+\centering\ClosedBraid{3}{6}{1,-2,1,-2,1,-2}
+\caption{A three-component braid closure representing the Borromean rings. Its pairwise signed crossing sums are zero.}
+\end{figure}
+
+\exercises
+\begin{enumerate}
+\item Compute the linking number of the closure of $\sigma_1^4$ with both components oriented down the braid.
+\item If a link is split, prove that its linking number is zero by choosing a projection of separated components.
+\item How do linking number and writhe change when all component orientations are reversed? When the whole diagram is reflected?
+\item A two-component link has four positive and two negative intercomponent crossings, as well as five self-crossings. Find its linking number.
+\item Trace component identities in $(\sigma_1\sigma_2^{-1})^3$ and verify that each pair has one positive and one negative crossing.
+\item Prove that any sequence of crossing changes making a link split must involve at least $|\lk|$ changes between its components.
+\end{enumerate}

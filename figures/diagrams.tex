@@ -1,0 +1,44 @@
+% Original TikZ diagrams; braid generators are read from top to bottom.
+% Arguments: strand count, number of letters, comma-separated signed generators.
+\newcommand{\ClosedBraid}[3]{%
+\begin{tikzpicture}[x=0.76cm,y=0.74cm,line cap=round,line join=round,baseline=(current bounding box.center)]
+\tikzset{strand/.style={draw=blue!65!black,line width=1.15pt}}
+\foreach \i in {1,...,#1}{
+  \pgfmathsetmacro{\offset}{0.22+0.23*(#1-\i)}
+  \pgfmathsetmacro{\rightx}{#1+0.28+0.39*(#1-\i)}
+  \draw[strand,rounded corners=3pt] (\i,-#2) -- (\i,{-#2-\offset}) -- (\rightx,{-#2-\offset}) -- (\rightx,\offset) -- (\i,\offset) -- (\i,0);
+}
+\foreach \letter [count=\row] in {#3}{
+ \pgfmathtruncatemacro{\j}{abs(\letter)}
+ \pgfmathtruncatemacro{\k}{\j+1}
+ \pgfmathsetmacro{\top}{1-\row}
+ \pgfmathsetmacro{\bot}{-\row}
+ \foreach \i in {1,...,#1}{
+   \ifnum\i=\j\relax\else\ifnum\i=\k\relax\else
+     \draw[strand] (\i,\top)--(\i,\bot);
+   \fi\fi
+ }
+ \ifnum\letter>0\relax
+   \draw[strand] (\k,\top)--(\j,\bot);
+   \draw[white,line width=5.3pt] ($(\j,\top)!.33!(\k,\bot)$)--($(\j,\top)!.67!(\k,\bot)$);
+   \draw[strand] (\j,\top)--(\k,\bot);
+ \else
+   \draw[strand] (\j,\top)--(\k,\bot);
+   \draw[white,line width=5.3pt] ($(\k,\top)!.33!(\j,\bot)$)--($(\k,\top)!.67!(\j,\bot)$);
+   \draw[strand] (\k,\top)--(\j,\bot);
+ \fi
+}
+\end{tikzpicture}}
+% Elementary local crossing: arrows run down the page.
+\newcommand{\PositiveCross}{\begin{tikzpicture}[scale=.8,baseline=(current bounding box.center),line cap=round]
+\draw[thick,-{Stealth[length=5pt]}] (1,1)--(-1,-1);
+\draw[white,line width=6pt] (-1,1)--(1,-1);
+\draw[thick,-{Stealth[length=5pt]}] (-1,1)--(1,-1);
+\end{tikzpicture}}
+\newcommand{\NegativeCross}{\begin{tikzpicture}[scale=.8,baseline=(current bounding box.center),line cap=round]
+\draw[thick,-{Stealth[length=5pt]}] (-1,1)--(1,-1);
+\draw[white,line width=6pt] (1,1)--(-1,-1);
+\draw[thick,-{Stealth[length=5pt]}] (1,1)--(-1,-1);
+\end{tikzpicture}}
+\newcommand{\VerticalSmooth}{\begin{tikzpicture}[scale=.8,baseline=(current bounding box.center)]\draw[thick] (-1,1) to[out=-65,in=65] (-1,-1);\draw[thick] (1,1) to[out=-115,in=115] (1,-1);\end{tikzpicture}}
+\newcommand{\HorizontalSmooth}{\begin{tikzpicture}[scale=.8,baseline=(current bounding box.center)]\draw[thick](-1,1) to[out=-25,in=-155] (1,1);\draw[thick](-1,-1) to[out=25,in=155] (1,-1);\end{tikzpicture}}

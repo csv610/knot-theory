@@ -1,0 +1,84 @@
+\chapter{Skein Theory: Conway and HOMFLY-PT}
+\label{ch:homfly}
+\objectives{Understand oriented skein triples, calculate polynomials recursively, specialize HOMFLY-PT to Conway and Jones, and compare polynomial constructions.}
+
+\section{A local relation among links}
+A skein triple $(L_+,L_-,L_0)$ consists of three oriented links with diagrams identical outside a disk. Within the disk there is a positive crossing, a negative crossing, and an orientation-preserving smoothing, respectively. Unlike the bracket, the relation here deals directly with ambient-isotopy invariants. Although our input may be a knot, smoothing a crossing may produce a link, so a skein relation must be defined for links too.
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ccc}
+\PositiveCross&\NegativeCross&\VerticalSmooth\\
+$L_+$&$L_-$&$L_0$
+\end{tabular}
+\caption{The oriented skein triple in the downward-arrow case. The smoothing inherits the two downward directions.}
+\end{figure}
+
+\section{The Conway polynomial}
+The Conway polynomial $\nabla_L(z)$ is normalized by $\nabla_U(z)=1$ and satisfies
+\[
+\nabla_{L_+}(z)-\nabla_{L_-}(z)=z\nabla_{L_0}(z).
+\]
+For a knot it relates to the normalized Alexander polynomial by
+\[
+\Delta_K(t)=\nabla_K(t^{1/2}-t^{-1/2}).
+\]
+To calculate an unlink of two components, use a Type I curl on the unknot. Changing a positive curl to a negative one yields another unknot; smoothing gives two unlinked circles. Then $1-1=z\nabla_{U_2}$, so $\nabla_{U_2}=0$. Repeating with more split circles gives zero for unlinks with more than one component.
+
+\begin{example}[Hopf link and trefoil]
+In the two-crossing positive Hopf link, changing one crossing produces a two-component unlink, and oriented smoothing yields the closure of one positive crossing, an unknot. Therefore
+$\nabla_H-0=z$, so $\nabla_H=z$.
+In the positive trefoil diagram changing one crossing gives the unknot; oriented smoothing produces the positive Hopf link. Hence
+$\nabla_T-1=z\nabla_H=z^2$, and $\nabla_T=1+z^2$.
+Substitution $z=t^{1/2}-t^{-1/2}$ yields $t+t^{-1}-1$, exactly the Alexander polynomial previously obtained by a matrix determinant.
+\end{example}
+
+\section{The two-variable invariant}
+\begin{theorem}[HOMFLY-PT polynomial]
+There is a unique oriented link invariant $P_L(a,z)\in\Z[a,a^{-1},z,z^{-1}]$ satisfying
+\[
+P_U=1,\qquad aP_{L_+}-a^{-1}P_{L_-}=zP_{L_0}.
+\]
+\end{theorem}
+The name reflects the researchers who independently developed the two-variable invariant in the 1980s \cite{homfly,pt}. This chapter uses the existence theorem. Uniqueness follows by reducing diagrams using crossing changes toward descending diagrams: each crossing change swaps $L_+$ with $L_-$, while the smoothing branch has fewer crossings. A rigorous existence proof also checks independence of reduction choices and invariance under the moves.
+
+A positive and a negative curl are both equivalent to the same diagram $D$, while smoothing detaches a circle. Therefore
+\[
+P_{D\sqcup U}=\frac{a-a^{-1}}{z}P_D.
+\]
+Consequently the $m$-component unlink has value $((a-a^{-1})/z)^{m-1}$. This is the base case for recursion.
+
+\section{HOMFLY-PT of the trefoil by skein recursion}
+From the same Hopf-link skein triple used above,
+\[
+aP_H-a^{-1}\frac{a-a^{-1}}{z}=z,
+\quad
+P_H=a^{-1}z+a^{-2}\frac{a-a^{-1}}{z}.
+\]
+From the trefoil triple $aP_T-a^{-1}=zP_H$, hence
+\begin{align*}
+P_T&=a^{-2}+a^{-1}zP_H\\
+&=a^{-2}+a^{-2}z^2+a^{-3}(a-a^{-1})\\
+&=a^{-2}(2+z^2)-a^{-4}.
+\end{align*}
+The entire computation requires two local skein steps, the unknot normalization and the unlink factor. It illustrates how one can compute a polynomial without expanding every bracket state.
+
+\section{Specializations}
+Set $a=1$ in the skein relation to get the Conway relation; this gives $P_K(1,z)=\nabla_K(z)$. Set $a=t^{-1}$ and $z=t^{1/2}-t^{-1/2}$ to get the Jones relation in Chapter~\ref{ch:jones}. For the trefoil,
+\[
+P_T(t^{-1},t^{1/2}-t^{-1/2})
+=t^2(t+t^{-1})-t^4=t+t^3-t^4.
+\]
+Thus the two-variable invariant contains both one-variable invariants under specialization. Extra variables may distinguish more knots, but they do not guarantee completeness.
+
+\section{Where polynomial ideas lead}
+Other diagrammatic invariants include the two-variable Kauffman polynomial, which is distinct from the one-variable Kauffman bracket despite the related name. Khovanov homology assigns graded algebraic groups to a diagram, and its graded Euler characteristic recovers a normalized Jones polynomial (with convention-dependent normalization). This illustrates categorification: replace a number or polynomial by richer algebraic data whose shadow is the older invariant. These topics provide paths toward advanced topology, representation theory and research.
+
+\exercises
+\begin{enumerate}
+\item Recalculate $P_H$ by changing one crossing and smoothing it.
+\item Substitute $a=t^{-1}$ and $z=t^{1/2}-t^{-1/2}$ in $P_H$; verify the Jones result without dividing by zero at a numerical value of $t$.
+\item Compute $P_{U_3}$ from the disjoint-circle factor.
+\item Verify that $P_T(1,z)=1+z^2$ and recover $\Delta_T$.
+\item Explain the distinction between a smoothing in an oriented skein relation and an arbitrary bracket smoothing.
+\item Explain why $P_K=P_J$ implies equality of their Jones and Conway polynomials, but the converse is not implied by specialization.
+\end{enumerate}

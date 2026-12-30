@@ -1,0 +1,69 @@
+\chapter{Braids and Torus Knots}
+\label{ch:braids}
+\objectives{Represent braids as algebraic words, use braid relations and closures, and distinguish geometric braid equivalence from equivalence of closed knots.}
+
+\section{Braids as moving points}
+A braid on $n$ strands consists of $n$ disjoint arcs monotonically descending through a slab, joining $n$ marked points on the top to the same set at the bottom. The points may come out in a different order. Stack braids to multiply them; reversing the sequence of crossings and switching their signs gives the inverse. These equivalence classes under endpoint-preserving braid isotopy form a group $B_n$.
+
+\section{Artin's presentation}
+For $1\leq i<n$, the generator $\sigma_i$ has the strand at position $i$ passing over position $i+1$; $\sigma_i^{-1}$ passes under. Other strands go straight down. The group has presentation
+\[
+B_n=\langle \sigma_1,\ldots,\sigma_{n-1}\mid
+\sigma_i\sigma_j=\sigma_j\sigma_i\ (|i-j|\geq2),\ 
+\sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1}\rangle.
+\]
+The commuting relation moves two crossings on disjoint pairs past each other. The three-letter relation is a Type III move. Cancellation $\sigma_i\sigma_i^{-1}=1$ is Type II. Note that $\sigma_i^2\neq1$ in $B_n$ in contrast with the transposition $(i\ i+1)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ccc}
+\ClosedBraid{3}{3}{1,2,1}&$\longleftrightarrow$&\ClosedBraid{3}{3}{2,1,2}\\
+$\sigma_1\sigma_2\sigma_1$&&$\sigma_2\sigma_1\sigma_2$
+\end{tabular}
+\caption{The braid relation, drawn with closures included; the three interior crossings differ by a Type III move.}
+\end{figure}
+
+\section{Closure and component counting}
+Close a braid $\beta$ by connecting bottom point $i$ to top point $i$ with disjoint exterior arcs, yielding $\widehat\beta$. The permutation $\pi_\beta$ is obtained by replacing each generator and its inverse by the adjacent swap $(i\ i+1)$. Each permutation cycle is exactly one closed component: trace a strand from a top point to its bottom point and then follow the closure to the top with the same index. Continue until returning to the initial point.
+\begin{example}
+For $\beta=(\sigma_1\sigma_2^{-1})^2$, keep track of labels at the bottom by swapping.
+\[
+(1,2,3)\to(2,1,3)\to(2,3,1)
+\to(3,2,1)\to(3,1,2).
+\]
+The induced permutation has a single three-cycle, so the closure is a knot. It is the figure-eight in Figure~\ref{fig:braid-examples}. Yet $\sigma_1^2$ has identity permutation and its closure, the Hopf link, is linked. The permutation alone misses crossing information.
+\end{example}
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ccc}
+\ClosedBraid{2}{1}{1}&\ClosedBraid{2}{3}{1,1,1}&\ClosedBraid{3}{4}{1,-2,1,-2}\\
+Unknot & Trefoil & Figure-eight
+\end{tabular}
+\caption{\label{fig:braid-examples}Braid words give a compact, reproducible method to draw familiar knots.}
+\end{figure}
+
+\section{Alexander's and Markov's theorems}
+\begin{theorem}[Alexander]
+Every oriented tame link in $S^3$ is isotopic to the closure of a braid.
+\end{theorem}
+An intuitive proof strategy is to place a point away from a diagram and rework arcs so the link travels monotonically around this axis, then cut along a half-plane. A full proof must construct the local replacements and preserve over-under information.
+
+Different braids may close to the same link, even with different strand counts.
+\begin{theorem}[Markov]
+Two braids have ambient-isotopic oriented closures exactly when they are related by braid relations and a sequence of conjugations $\beta\mapsto\gamma\beta\gamma^{-1}$ and stabilizations/destabilizations $\beta\in B_n\leftrightarrow\beta\sigma_n^{\pm1}\in B_{n+1}$.
+\end{theorem}
+Conjugation slides a portion around the closure. Stabilization adds a strand which immediately crosses its neighbor and closes through it, a local deformation of the closed link. These deep theorems are stated as tools; see \cite{lickorish,cromwell} for detailed proofs.
+
+\section{Torus knots from periodic words}
+The closure of $(\sigma_1\cdots\sigma_{p-1})^q$ is the torus link $T(p,q)$ for positive $p,q$; its induced permutation is a $p$-cycle raised to the $q$th power, giving $\gcd(p,q)$ components. The crossing count of this particular diagram is $q(p-1)$. This need not be minimal because torus knots admit the symmetric description $T(q,p)$: viewing the standard torus as the common boundary of two solid tori in $S^3$ interchanges longitude and meridian.
+The braid index $b(K)$ is the minimum strand count among braids closing to $K$. For a nontrivial two-strand torus knot it is two: one-strand braids are trivial.
+
+\exercises
+\begin{enumerate}
+\item Simplify $\sigma_1\sigma_2\sigma_1\sigma_2^{-1}\sigma_1^{-1}$ in $B_3$.
+\item Prove that the exponent sum (the total of signed letters) is invariant under braid relations. Why is it not an invariant of the closed knot?
+\item Count components of $T(3,6)$, $T(4,6)$ and $T(5,7)$.
+\item Find the inverse of $\sigma_1\sigma_2^{-1}\sigma_1^2$.
+\item Draw the closure before and after a stabilization of $\sigma_1^3$.
+\item Write an algorithm to count permutation cycles without constructing a knot diagram.
+\end{enumerate}

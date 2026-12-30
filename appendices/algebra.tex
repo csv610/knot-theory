@@ -1,0 +1,23 @@
+\chapter{Mathematical Toolkit}
+\section{Sets, functions, and equivalence}
+An equivalence relation satisfies reflexivity, symmetry, and transitivity. A knot invariant is a function constant on equivalence classes. To show that two classes are distinct it is sufficient to find one invariant whose values differ. To show they coincide, one needs a proof of equivalence or a complete invariant known to identify every class.
+
+\section{Modular arithmetic}
+Two integers agree modulo $m$ when their difference is divisible by $m$. The residues $\Z/m\Z$ admit addition and multiplication modulo $m$. For a prime $p$, every nonzero residue has a multiplicative inverse, and $\Z/p\Z=\F_p$ is a field. For example $2^{-1}=2$ in $\F_3$; in $\Z/6\Z$ the nonzero residue $2$ has no inverse. In Gaussian elimination, never divide by a nonunit.
+For a homogeneous matrix equation $Mx=0$ over a field, row operations produce $r$ pivot columns and $n-r$ independent free variables. Over $\F_p$ each free variable has $p$ choices, yielding $p^{n-r}$ solutions.
+
+\section{Groups and quotients}
+A group has an associative multiplication, an identity and an inverse for every element. Homomorphisms preserve multiplication. A group quotient by a normal subgroup identifies elements whose difference lies in the subgroup. In a group presentation, the specified relations generate the normal subgroup to be quotiented out of the free group of words. The permutation group $S_n$ consists of bijections of $\{1,\ldots,n\}$, composed as functions. A permutation decomposes uniquely into disjoint cycles. Every adjacent transposition has order two, but braid generators do not.
+
+\section{Laurent polynomials}
+A Laurent polynomial is a finite sum $P(t)=\sum_{k=m}^nc_kt^k$ with integer coefficients and integer exponents, possibly negative. Addition combines equal exponents, multiplication uses $t^it^j=t^{i+j}$. The units in $\Z[t,t^{-1}]$ are exactly $\pm t^k$. To prove this, note that the breadth of a product of nonzero Laurent polynomials is the sum of the two breadths (leading and trailing coefficients cannot cancel); for a product equal to $1$, both factors must be monomials with unit integer coefficients. Evaluation at $t=0$ may be undefined, so computations often use the formal variable.
+
+\section{Determinants and congruence}
+For a $2\times2$ matrix the determinant is $ad-bc$. In general it is the alternating sum over permutations of products of entries, and satisfies $\det(AB)=\det(A)\det(B)$. This formula is valid over commutative rings, including $\Z[t,t^{-1}]$. A square matrix with integer entries and determinant $\pm1$ is unimodular; its inverse also has integer entries. Replacing a basis of an integral bilinear form by another integral basis transforms its matrix by congruence $V\mapsto PVP^{\mathsf T}$. Do not confuse congruence for forms with similarity $M\mapsto PMP^{-1}$ for linear maps.
+
+\section{Graphs and Euler characteristic}
+A finite graph has vertices and edges; loops and parallel edges are permitted. A connected plane graph with faces counted on the sphere satisfies $v-e+f=2$. A connected graph with $e$ edges and $v$ vertices has cycle-space rank $e-v+1$: choose a spanning tree with $v-1$ edges, and add remaining edges one at a time to produce independent cycles.
+For a triangulated compact surface the alternating count $v-e+f$ is its Euler characteristic. Adding a disk increases it by one, and adding a band along two disjoint boundary intervals reduces it by one. These facts power the genus and bracket arguments.
+
+\section{Proof-writing checklist}
+State domain and hypotheses. Fix orientations and conventions before calculations. Distinguish an exact invariant from a diagram-dependent quantity. When invoking a theorem, say which hypotheses apply. If using a numerical or symbolic computation, show the algorithm and check a small example by hand. A failed search, a matching invariant, or an unverified picture is not a proof of impossibility.

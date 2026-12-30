@@ -1,0 +1,46 @@
+\chapter{The Geometry of Knot Complements}
+\label{ch:geometry}
+\objectives{Explore exteriors, meridians and longitudes, torus and satellite knots, hyperbolic geometry, and the boundary between introductory and research-level topology.}
+
+\section{Looking at the exterior}
+A tame knot has a tubular neighborhood $N(K)\cong S^1\times D^2$, a solid torus whose core is the knot. Its compact exterior $E(K)=S^3\setminus\operatorname{int}N(K)$ has boundary homeomorphic to the two-dimensional torus $S^1\times S^1$. A meridian $\mu$ bounds a disk inside $N(K)$ and links $K$ once. A preferred longitude $\lambda$ is a boundary curve that goes once along the knot and has linking number zero with it. On the boundary they form a basis of the first homology group $\Z^2$. The exterior plus this peripheral data offers information about the knot not visible in a flat diagram.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[blue!65!black,line width=1pt] (0,0) ellipse (2 and 1.1);
+\draw[blue!65!black,line width=1pt] (0,.08) ellipse (1.0 and .42);
+\draw[blue!35!black,dashed](-1.8,-.08) .. controls(-.9,-.75)and(.9,-.75)..(1.8,-.08);
+\draw[orange!85!black,line width=1.35pt] (0,-.24) ellipse (1.52 and .6);
+\draw[red!70!black,line width=1.35pt] (1.35,0) ellipse (.55 and .43);
+\node[orange!85!black] at (-1.25,-1.25) {longitude $\lambda$};
+\node[red!70!black] at (2.12,.8) {meridian $\mu$};
+\end{tikzpicture}
+\caption{Schematic of the boundary torus of a tubular neighborhood. A meridian circles the cross-section; a longitude travels the long way around the core. For a knotted tube, a preferred longitude additionally has zero linking number with the core.}
+\end{figure}
+
+\section{Torus, satellite, and hyperbolic knots}
+A torus knot lies essentially on an unknotted torus in $S^3$. Nontrivial positive torus knots $T(p,q)$ with $p,q>1$ coprime have genus $(p-1)(q-1)/2$, as follows from a minimality theorem for their standard Seifert surfaces. Their groups have presentations $\langle x,y\mid x^p=y^q\rangle$. The nontrivial central element $x^p=y^q$ highlights their special structure.
+
+A satellite knot is obtained by putting a nontrivial pattern inside a solid torus and embedding the torus as a tubular neighborhood of a companion knot; to be a genuine satellite its exterior contains an essential, non-boundary-parallel torus. Cable knots and many Whitehead doubles exemplify satellite ideas. Not every pattern placed in a tubular neighborhood produces a genuine satellite: a pattern trapped in a ball can fail to retain the companion's knotting.
+
+A hyperbolic knot is one whose complement admits a complete finite-volume hyperbolic metric of constant sectional curvature $-1$. The figure-eight is the simplest familiar example. The modern geometric classification says, in particular, that nontrivial prime knots in $S^3$ are torus, satellite, or hyperbolic knots. This rests on deep three-dimensional topology and geometrization; it is not a claim derivable merely from the knot diagrams.
+
+\section{Volume as a geometric invariant}
+For a hyperbolic knot, Mostow--Prasad rigidity implies that the volume is determined by the topological type of its complete finite-volume hyperbolic complement. One way to construct the complete metric is by decomposing the complement into ideal tetrahedra (their vertices lie at infinity) and solving gluing and completeness equations. The figure-eight complement is assembled from two regular ideal tetrahedra and its volume is twice the volume of a regular ideal tetrahedron, approximately $2.02988$. This is a real-valued geometric invariant. Do not apply it to torus knots as if all knot exteriors admitted such a metric.
+
+\section{Four dimensions and slice knots}
+The boundary of the four-dimensional ball $B^4$ is $S^3$. A knot is smoothly slice if it bounds a smoothly embedded disk in $B^4$. This differs from bounding an embedded disk in $S^3$, which characterizes the unknot. The minimum genus of a smooth, oriented embedded surface in $B^4$ bounding $K$ is the smooth four-ball genus $g_4(K)$. Pushing the interior of a Seifert surface slightly into $B^4$ gives $g_4(K)\leq g(K)$. The classical signature gives the stronger type of lower bound $|\sigma(K)|\leq 2g_4(K)$ (a theorem not proved here). In particular the trefoil is not slice. A connected sum of a knot with its concordance inverse (mirror with orientation reversed) is slice, so the square knot is a standard nontrivial slice knot.
+
+\section{Exploration and further reading}
+Geometry and algebra give complementary perspectives. A braid is a finite combinatorial input; a complement is a space with loops, surfaces and potentially a rigid metric. The same knot can be investigated using either. See \cite{rolfsen,lickorish} for topology and \cite{thurston} for geometric background. The advanced claims in this chapter are signposts, not substitutes for the hypotheses and proofs in a more advanced course.
+
+\exercises
+\begin{enumerate}
+\item Explain why a meridian and longitude are independent cycles on the boundary torus.
+\item Use the torus-knot genus formula for $T(2,7)$ and $T(3,4)$.
+\item Show that $x^p$ commutes with both generators of $\langle x,y\mid x^p=y^q\rangle$.
+\item If $g(K)=3$ and $\sigma(K)=4$, give bounds for $g_4(K)$.
+\item Why does the Jones polynomial alone not determine whether a knot exterior has a hyperbolic metric?
+\item Research ideal tetrahedra or satellite constructions and prepare a diagrammatic presentation with references.
+\end{enumerate}

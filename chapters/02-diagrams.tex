@@ -1,0 +1,83 @@
+\chapter{Diagrams and Reidemeister Moves}
+\label{ch:diagrams}
+\objectives{Read regular projections; use crossing conventions; recognize the three Reidemeister moves and test a candidate invariant.}
+\section{From three dimensions to two}
+Project a knot to the $xy$-plane. A generic projection of a smooth or polygonal knot has finitely many transverse double points, no triple points, and no tangencies. It can be perturbed slightly if necessary. At each double point, exactly one of the two corresponding points on the space curve has greater height. Mark the nearer strand as uninterrupted and leave a small gap in the farther strand. This enriched planar drawing is a knot diagram. At a double point the projected curves meet, but the original knot does not intersect itself.
+
+A diagram can also be lifted to space: give the overpassing segment small positive height and the underpassing segment small negative height, then interpolate smoothly along the remaining arcs. The heights chosen can vary without changing the knot type, provided the strict over-under inequalities remain true.
+
+\section{Orientation and signed crossings}
+Orient a component by choosing one direction of traversal. Identify the sign of a crossing by the ordered tangent vectors on its overstrand and understrand. With the page oriented as $x$ right, $y$ up, we use the sign of $\det(v_{\rm under},v_{\rm over})$. This convention agrees with positive downward braid generators.
+\begin{figure}[ht]
+\centering
+\begin{tabular}{cc}
+\PositiveCross & \NegativeCross\\
+positive $+1$ & negative $-1$
+\end{tabular}
+\caption{Signs of two local oriented crossings. Reversing both arrows leaves the sign unchanged; reversing just one negates it.}
+\end{figure}
+The \emph{writhe} of a diagram is $w(D)=\sum_c\varepsilon(c)$, where the sum extends over all crossings. Writhe is not a knot invariant: a small curl introduces a single crossing.
+
+\section{Three local moves}
+Each Reidemeister move changes a disk in the plane while leaving its boundary and the rest of the diagram fixed:
+\begin{enumerate}
+\item Type I (twist): insert or remove a single curl.
+\item Type II (poke): insert or remove two crossings when one strand passes entirely over the other or entirely under it.
+\item Type III (slide): pass one strand over or under a crossing of two others, leaving three crossings before and after.
+\end{enumerate}
+These operations are realized by moving strands in space without intersection.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.9cm,y=.9cm,line cap=round,line width=1pt,draw=blue!65!black]
+\draw (-1,0)--(1,0);
+\node at (1.55,0) {$\longleftrightarrow$};
+\begin{scope}[xshift=3.5cm]
+\draw (-1,0) .. controls (-.25,0) and (.8,1.0) .. (.2,1.08) .. controls (-.65,1.18) and (-.72,.12) .. (.22,-.04) -- (1,-.04);
+\draw[white,line width=5pt] (-.43,.15)--(-.06,.43);
+\draw (-.43,.15)--(-.06,.43);
+\end{scope}
+\node at (1.55,-.58) {I};
+\begin{scope}[yshift=-2.3cm]
+\draw (-1,.35)--(1,.35);\draw (-1,-.35)--(1,-.35);
+\node at (1.55,0) {$\longleftrightarrow$};
+\begin{scope}[xshift=3.5cm]
+\draw (-1,-.35) .. controls (-.4,1.0) and (.4,1.0) .. (1,-.35);
+\draw[white,line width=5pt] (-1,.35)--(1,.35);
+\draw (-1,.35)--(1,.35);
+\end{scope}
+\node at (1.55,-.58) {II};
+\end{scope}
+\end{tikzpicture}
+\caption{Type I and II schematics: the uninterrupted strand is over. Either move is allowed in either direction.}
+\end{figure}
+A convenient instance of Type III is the braid relation shown in Chapter~\ref{ch:braids}, where the same three strands exchange the order of their crossings.
+
+\begin{theorem}[Reidemeister]
+Two diagrams represent equivalent tame links if and only if they are related by a finite sequence of planar isotopies and the three Reidemeister moves.
+\end{theorem}
+\begin{proof}[Idea of proof]
+The forward direction for a sequence of moves follows from the geometric realization of each move. Conversely, consider a generic one-parameter deformation of a link and project it. At ordinary parameter values the picture changes by planar isotopy. Isolated exceptional values correspond to a curl appearing, a tangency between two projected strands, or a triple point. Locally these yield the three moves. The rigorous proof uses a suitable generic approximation of the isotopy; this is a proof sketch rather than a complete transversality argument.
+\end{proof}
+
+\section{A strategy for proving invariance}
+Suppose $F(D)$ is defined using a picture. Prove it is unchanged under planar isotopy and each of the three moves. The theorem then guarantees that it depends only on knot type. Several pleasant-looking candidates fail this test.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Quantity & I & II & III\\\midrule
+Number of components & unchanged & unchanged & unchanged\\
+Number of crossings & $\pm1$ & $\pm2$ & unchanged\\
+Writhe & $\pm1$ & unchanged & unchanged\\\bottomrule
+\end{tabular}
+\end{center}
+The difference between writhe and crossing count matters later: an invariant under moves II and III but not I is called a regular-isotopy invariant. A writhe correction can sometimes turn it into an ambient-isotopy invariant.
+
+\exercises
+\begin{enumerate}
+\item Draw the two signs of a Type I curl. Compute their contributions to writhe.
+\item Verify that the two signs in an oriented Type II move sum to zero.
+\item Show that the parity of the crossing count is not a knot invariant.
+\item Why is keeping the same projection but switching one over-crossing generally not a Reidemeister move?
+\item Draw a complicated unknot by performing five moves on a circle. Exchange diagrams with a classmate and record a simplifying sequence.
+\item Explain what a claimed invariant must do under reflection and why reflection need not preserve it.
+\end{enumerate}

@@ -1,0 +1,58 @@
+\chapter{What Is a Knot?}
+\label{ch:knots}
+\objectives{Distinguish physical knots from mathematical knots; define embeddings and isotopy; describe basic examples using coordinates and diagrams.}
+
+\section{A loop with no free end}
+Take a length of string, tie an ordinary overhand knot, and join the two loose ends. The obstruction to straightening the string has not disappeared. Now imagine that the string is infinitely thin, flexible, and cannot pass through itself. We are no longer concerned with friction, thickness, or how tightly the knot is pulled. We care about whether the closed loop can be deformed into a circle without crossing itself.
+
+\begin{definition}
+A knot is an embedding $K:S^1\to\R^3$, where $S^1$ is the unit circle. A link is an embedding of a finite disjoint union of circles. The image of each circle is called a component.
+\end{definition}
+An embedding is a continuous one-to-one map which is a homeomorphism onto its image. For a circle, continuity and injectivity already imply this because the domain is compact and $\R^3$ is Hausdorff. We can describe a knot by points $K(\theta)$, with $0\leq\theta\leq2\pi$ and endpoints identified.
+
+\begin{example}[The ordinary circle]
+The map $K_0(\theta)=(\cos\theta,\sin\theta,0)$ is a knot. It is called the \emph{unknot}. The oval $(2\cos\theta,\sin\theta,0)$ represents the same knot type: expand the first coordinate by a positive scale factor continuously. A circle in a tilted plane is also an unknot because a rotation carries it to the horizontal plane.
+\end{example}
+
+\section{Equivalence is a deformation of space}
+\begin{definition}
+An ambient isotopy is a continuous family $H_s:\R^3\to\R^3$ of homeomorphisms, $0\leq s\leq1$, with $H_0$ the identity (and continuous inverse family). Two knots are equivalent when $H_1(K)=K'$ as subsets for an ambient isotopy $H$.
+\end{definition}
+This definition is stronger than matching points on the two curves. In fact every knot image is homeomorphic to a circle. A homeomorphism of the curves alone cannot distinguish any pair of knots! An ambient isotopy tracks the space around the knot and prohibits cutting or crossing.
+
+Equivalence is reflexive (use the stationary family), symmetric (reverse and rebase an isotopy), and transitive (compose isotopies). We therefore study equivalence classes. In a physical demonstration one may stretch the string or rotate the whole model. Passing one strand through another is strictly forbidden. A reflection is not an allowed ambient isotopy starting from the identity, though a particular reflected knot may happen to be isotopic to the original.
+
+\section{First examples}
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ccc}
+\begin{tikzpicture}[baseline=(current bounding box.center)]\draw[blue!65!black,line width=1.15pt] (0,0) circle (0.8cm);\end{tikzpicture}&
+\ClosedBraid{2}{3}{1,1,1}&
+\ClosedBraid{3}{4}{1,-2,1,-2}\\
+Unknot $0_1$ & Trefoil $3_1$ & Figure-eight $4_1$
+\end{tabular}
+\caption{Three knot types, drawn as an ordinary circle and two braid closures. At each crossing the uninterrupted arc is in front. The figure-eight word has two positive and two negative crossings.}
+\end{figure}
+
+A trefoil is the simplest nontrivial knot. The figure-eight has four crossings in a standard diagram. The subscript in $3_1$ or $4_1$ identifies the entry in a knot table, not a power or multiplication. The first integer is the minimal crossing number, a notion made precise in Chapter~\ref{ch:classification}. We will not assume these diagrams are actually minimal until we have developed tools to prove lower bounds.
+
+\section{Torus coordinates}
+A useful family of examples is
+\[
+K_{p,q}(\theta)=((R+r\cos q\theta)\cos p\theta,
+(R+r\cos q\theta)\sin p\theta,r\sin q\theta),
+\]
+where $R>r>0$, and $p,q$ are positive relatively prime integers. The curve stays on a torus (the surface of a doughnut). Its longitude turns $p$ times and its meridian $q$ times. Since $R+r\cos q\theta$ is positive, equality of two image points implies that both angular coordinates agree modulo $2\pi$. Coprimality then gives $\theta_1=\theta_2$ modulo $2\pi$, proving injectivity. Thus $K_{2,3}$ is a trefoil. If $d=\gcd(p,q)>1$, the same formula traces one component repeatedly; the torus \emph{link} $T(p,q)$ has $d$ distinct parallel components, not the single parametrization traversed $d$ times.
+
+\section{The classification problem}
+We seek methods to decide whether two given knots are equivalent. An \emph{invariant} $I$ assigns a value with $K\sim L\Rightarrow I(K)=I(L)$. Different values prove distinct knot types. Equal values usually fail to prove equivalence: a useful invariant can discard information. An explicit sequence of allowed deformations, on the other hand, can demonstrate equivalence. Much of this text is the interplay between positive certificates of sameness and negative certificates of difference.
+
+\exercises
+\begin{enumerate}
+\item Show directly that $H_s(x,y,z)=((1+s)x,y,z)$ is an ambient isotopy and state what it does to the unit circle.
+\item Explain why the curve $f(\theta)=(\cos 2\theta,\sin 2\theta,0)$ is not an embedding of $S^1$.
+\item Prove that ambient isotopy is symmetric by constructing a suitable family from $H_s$.
+\item For $p=3,q=5$, prove that the torus parametrization is one-to-one on $S^1$. How many times does it wind in each angular direction?
+\item Make two closed string models, one unknotted and one trefoil. Draw two very different planar views of each. Identify which crossings are projection artifacts.
+\item Explain why component count is an invariant but length is not.
+\end{enumerate}

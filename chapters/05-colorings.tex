@@ -1,0 +1,68 @@
+\chapter{Fox Colorings and Determinants}
+\label{ch:color}
+\objectives{Translate a diagram into linear equations over finite fields, prove coloring invariance, and distinguish the trefoil from the unknot.}
+\section{An algebraic invariant from local rules}
+Cut the underpassing strand at every crossing. The resulting pieces are called arcs; an overpass does not cut the arc. For a diagram of an unknot without crossings, there is one arc. Assign each arc a value in $\Z/m\Z$ for an integer $m\geq2$. At a crossing let the overarc carry $b$, and the two underarcs $a,c$. The rule is
+\[
+a+c=2b\pmod m,\qquad c=2b-a.
+\]
+A solution to all crossing equations is a Fox $m$-coloring. Constant assignments are always solutions. A nonconstant coloring is the interesting case.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1,line cap=round]
+\draw[line width=1.4pt,blue!70!black](-1,-1)--(1,1);
+\draw[white,line width=6pt](-1,1)--(1,-1);
+\draw[line width=1.4pt,red!70!black](-1,1)--(1,-1);
+\node at (-1.24,-1.1) {$a$};\node at (1.24,1.1) {$c$};
+\node at (-1.22,1.1) {$b$};\node at (1.22,-1.1) {$b$};
+\end{tikzpicture}
+\caption{The overarc keeps its value $b$. The two underarc values satisfy $a+c=2b$.}
+\end{figure}
+For $m=3$, if two of the three colors at a crossing are equal the third is equal as well. Otherwise all three are distinct. This gives the familiar three-color rule.
+
+\section{Why the rule survives Reidemeister moves}
+Write $a*b=2b-a$. Then
+\[
+a*a=a,\qquad (a*b)*b=a,\qquad
+(a*b)*c=(a*c)*(b*c).
+\]
+The last identity follows by expanding both sides to $a-2b+2c$.
+\begin{theorem}
+The number of Fox $m$-colorings (including constants) is a link invariant.
+\end{theorem}
+\begin{proof}
+Given a coloring outside the disk of a Type I move, the new underarc is forced and the identity $a*a=a$ ensures consistency. In Type II a strand passes under another twice; the second operation undoes the first. In Type III the two possible ways of transporting the colors through the three strands yield the same boundary values by the third identity. In each case internal colors are uniquely determined by the incoming values, so the move induces a bijection of colorings. Inverses of the moves give inverse bijections. These arguments apply equally to orientation variants because $*$ is its own inverse in the first variable.
+\end{proof}
+
+\section{Worked calculation: trefoil}
+There are three arcs in the standard diagram, each serving once as an overarc. Write their values $a,b,c$:
+\[
+2a-b-c=0,\quad 2b-c-a=0,\quad 2c-a-b=0\pmod 3.
+\]
+Each equation is equivalent to $a+b+c=0$ modulo three. Given arbitrary $a,b$, the value of $c$ is forced, so there are nine colorings. The constant ones number three. In particular $(0,1,2)$ is a nonconstant coloring. An unknot has only three colorings. This proves the trefoil is nontrivial using the same proof method a student can implement by matrix elimination.
+
+More generally, over a prime field $\F_p$, if the diagram matrix has $n$ columns and rank $r$, the solution space has dimension $n-r$, so the count is $p^{n-r}$. Over composite moduli this field-rank argument is invalid; use integer Smith normal form or direct modular enumeration.
+
+\section{Integer matrix and determinant}
+For a knot diagram with $n$ crossings, $n$ arcs, and $n\geq1$, form $M$ with one row per crossing. Put $2$ in the overarc column and $-1$ in each underarc column; add contributions when the same arc appears more than once. Delete a column to fix one color to zero. For a knot the absolute determinant of any $(n-1)\times(n-1)$ minor obtained by deleting one row and one column is the knot determinant (an established theorem; see \cite{lickorish}). For the crossingless unknot set the determinant to $1$.
+For the trefoil:
+\[
+M=\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix},
+\qquad
+\det\begin{pmatrix}2&-1\\-1&2\end{pmatrix}=3.
+\]
+The determinant is related to the Alexander polynomial by $\det(K)=|\Delta_K(-1)|$. A knot admits nonconstant $p$-colorings precisely when the prime $p$ divides its determinant. Indeed, subtract a constant to make the deleted arc zero and solve the reduced system; nonzero solutions exist exactly when the reduced matrix is singular modulo $p$. For a general knot diagram the omitted equation is redundant over the integers, a fact underlying the minor theorem.
+
+\section{What colorings cannot do}
+Both mirror trefoils have identical Fox coloring counts because reflection converts the local formula to its inverse, which is the same operation. Their equality of determinant is not proof that the knots are isotopic. Many distinct knots also have determinant $1$. We need more information than a single evaluation of a polynomial.
+
+\exercises
+\begin{enumerate}
+\item Count trefoil colorings modulo five and modulo six by solving the three equations.
+\item Prove all three identities for $*$ over any $\Z/m\Z$.
+\item Compute the reduced determinant of the displayed trefoil matrix by deleting the second row and the third column.
+\item Prove that every knot has exactly two Fox colorings modulo two: the crossing rule forces equality of the two underarc colors.
+\item A knot has determinant $15$. Which primes guarantee a nonconstant Fox coloring? Which primes rule one out?
+\item Implement Gaussian elimination over $\F_p$ and compare its result to direct enumeration for $p=3,5,7$.
+\end{enumerate}

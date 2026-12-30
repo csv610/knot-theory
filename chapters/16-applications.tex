@@ -1,0 +1,38 @@
+\chapter{Applications and Undergraduate Research}
+\label{ch:applications}
+\objectives{Model real phenomena with knots or braids, separate topology from physical constraints, and plan a small rigorous computational or mathematical project.}
+
+\section{DNA and molecular topology}
+Circular DNA molecules can be knotted or linked. Topoisomerases are enzymes that alter DNA topology by allowing strand-passage or related reactions; mathematical models describe resulting topological changes using links, crossing changes, or tangles. The molecular setting adds sequence, shape, energy, and reaction mechanisms not included in ambient isotopy. An inferred knot type does not by itself identify a biological mechanism. The survey by Sumners \cite{sumners} provides mathematical and biological context.
+A tangle consists of arcs properly embedded in a ball, with endpoints on its boundary (and sometimes closed components). Fixing endpoints makes a local model of a molecular region. Outside the ball, close the arcs in selected ways to compare resulting knots or links. Different internal tangles can yield the same closure, so comparing several closure observations may constrain a proposed model.
+
+\section{Polymer and protein entanglement}
+A polymer chain modeled as a closed curve has a well-defined knot type while it remains self-avoiding. An open chain has no intrinsic classical knot type because its ends can move freely. One can use a specified closure procedure to estimate knotting, and evaluate sensitivity to closure choices. In a protein model, a path through backbone coordinates is polygonal, finite and open. Consequently the reported topology depends on how the chain is closed and whether sampling resolution preserves crossings. Real polymers also have thickness and bending energies; two ambient-isotopic configurations may differ dramatically in energy or accessibility.
+
+\section{Braids in dynamics and physics}
+When trajectories of moving points in a plane are plotted against time, noncolliding paths form a braid in space-time. Composition corresponds to successive time intervals, so braid groups become natural algebraic descriptions of exchanges. In two-dimensional systems these braids differ from mere permutations: doing the same exchange twice may leave a nontrivial pure braid. This idea matters in some models of anyons and topological quantum computation. It does not imply that every braid word is a physically implementable quantum gate; the underlying system and its representation of the braid group are essential.
+
+\section{Graphs, statistics and experimental mathematics}
+A crossing diagram has a combinatorial structure. Checkerboard graphs lead to graph-polynomial expansions, and the state-sum treatment of Jones polynomials resembles partition functions: one sums weighted contributions over discrete configurations. However the weights are formal Laurent monomials with signed coefficients, not necessarily probabilities. This relationship encourages transferring methods across graph theory, statistical mechanics, and computational topology while respecting their assumptions.
+
+\section{Capstone projects}
+A rigorous undergraduate project should include a question, a precise representation, an independently justified algorithm or theorem, examples with known answers, tests for failure cases, and a statement of limitations.
+\begin{enumerate}
+\item \textbf{An invariant atlas.} Use braid words from a small verified knot table; compute color counts and Jones polynomials, and compare with KnotInfo, documenting mirror and variable conventions. Identify two knots that share a weaker invariant but differ in a stronger invariant.
+\item \textbf{An exact bracket engine.} Extend the union-find implementation to general planar diagram codes. Compare against the braid engine. Test all three Reidemeister moves on locally modified inputs and record cases and timing.
+\item \textbf{Simplification search.} Build a local search that cancels inverse adjacent braid letters, commutes distant letters, uses braid relations, and tries conjugations and destabilizations. Record explicit valid transformation sequences. Failure to find a sequence is not a certificate of inequivalence.
+\item \textbf{Genus bounds.} For families of braid closures, compute canonical Seifert genus and compare it with half the Alexander breadth using known or computed Seifert forms. Find cases of exact bounds and cases where the method is inconclusive.
+\item \textbf{Physical links.} Construct a Hopf link, a two-component unlink, and Borromean rings using craft materials or a 3D model. Record projections, signed linking matrices, and a discussion of why geometric thickness can hinder a topology-preserving deformation.
+\end{enumerate}
+
+\section{A model research report}
+For a project about colorability, pose the question: among a documented finite set of braid words that close to knots, which are nontrivially $3$-colorable? First filter by permutation cycle count. Solve the coloring system exactly for each input, measure total and nonconstant counts, compare known examples, and record program version and dataset conventions. Group mathematical claims by strength: a difference proves the closures distinct, an equality does not identify them. A reproducible result includes input words, algorithm, tests, output table, and enough information for another student to repeat the experiment.
+
+\exercises
+\begin{enumerate}
+\item Describe why a classical knot invariant can be well defined for circular DNA but not for an arbitrary open chain without extra choices.
+\item Give a mathematical example where changing a single crossing changes a topological invariant, and explain why this alone does not identify an enzyme.
+\item Explain why probabilities cannot generally be assigned by treating bracket coefficients as ordinary nonnegative weights.
+\item Propose a finite dataset and a testable question for an invariant-comparison experiment.
+\item For your chosen project, define what counts as evidence for equivalence and what counts as evidence for inequivalence.
+\end{enumerate}

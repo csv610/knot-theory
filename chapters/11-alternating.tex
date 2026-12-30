@@ -1,0 +1,63 @@
+\chapter{Alternating Knots and Crossing Bounds}
+\label{ch:alternating}
+\objectives{Define polynomial span, relate checkerboard regions to smoothing states, and apply the alternating-diagram theorem to establish minimal crossing numbers.}
+
+\section{A polynomial as a lower bound}
+For $P(A)\neq0$ define its span as the greatest exponent minus the least exponent with nonzero coefficients. Multiplication by a signed monomial leaves span unchanged, so the writhe correction does not affect it. For a connected link diagram $D$ with $c$ crossings, the bracket span is at most $4c$. For knots this implies $\operatorname{span}_t V_K\leq c(K)$. We outline the argument and the important case of equality.
+
+\section{Bounding the state exponents}
+Let $s_A$ denote the all-$A$ state and $s_B$ the all-$B$ state, with respective circle counts $v_A,v_B$. Changing one smoothing alters the count by $\pm1$: joining two circles merges them, while replacing an arc pairing on one circle splits it. If a state differs from all-$A$ at $k$ crossings, its highest possible bracket exponent is
+\[
+c-2k+2(\ell(s)-1)\leq c+2(v_A-1).
+\]
+Similarly, starting with the all-$B$ state, the lowest possible exponent is at least $-c-2(v_B-1)$. Hence
+\[
+\operatorname{span}_A\br{D}\leq2c+2(v_A+v_B-2).
+\]
+For a connected diagram $v_A+v_B\leq c+2$. To see this, take disks representing all-$A$ circles, add one band per crossing to switch to the all-$B$ circles, and cap the resulting boundaries by disks. This constructs the closed connected Turaev surface (the bands may be understood abstractly as saddles). Its Euler characteristic is $v_A-c+v_B\leq2$, proving the inequality. Thus the span is at most $4c$.
+
+\section{Checkerboard coloring}
+The regions of a connected link diagram can be shaded black and white so crossing-sharing adjacent regions have opposite colors. This follows because the underlying plane graph has degree four at every vertex and is therefore Eulerian. The Tait graph puts one vertex in each black region and one edge across each crossing joining opposite black sectors. The other shading yields the planar dual graph, when interpreted on the sphere.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+\fill[blue!15](-1,-1)--(0,0)--(-1,1)--cycle;
+\fill[blue!15](1,-1)--(0,0)--(1,1)--cycle;
+\draw[line width=1pt](-1,-1)--(1,1);
+\draw[white,line width=5pt](-1,1)--(1,-1);
+\draw[line width=1pt](-1,1)--(1,-1);
+\fill[blue!65!black](-.72,0) circle(.05);
+\fill[blue!65!black](.72,0) circle(.05);
+\draw[dashed,red!70!black,thick](-.72,0)--(.72,0);
+\end{tikzpicture}
+\caption{A local checkerboard-shaded crossing. The dashed edge joins the two opposite shaded regions in the Tait graph.}
+\end{figure}
+For alternating diagrams one extreme state follows the black regions and the other follows white regions, after possibly interchanging the two shadings. With $c>0$ the plane projection has $c$ vertices, $2c$ edges, and $c+2$ faces by Euler's formula on the sphere. Thus the extreme circle count sums to $c+2$. When the alternating diagram is reduced, no edge of the relevant state graph is a loop back to the same state circle; the diagram is both $A$-adequate and $B$-adequate. This is a local consequence of the absence of nugatory crossings.
+
+\section{Why the extreme states survive}
+For an $A$-adequate diagram, changing the first all-$A$ smoothing merges two distinct state circles. If a state differs in $k\geq1$ places, its maximum possible circle count is therefore $v_A-1+(k-1)=v_A+k-2$. Its highest exponent is at most
+$c-2k+2(v_A+k-3)=c+2v_A-6$, four below that of the all-$A$ term. Consequently the all-$A$ leading term cannot cancel. The same argument at the other end works for $B$-adequacy. For connected reduced alternating diagrams both conditions hold, and the previous bounds become equalities.
+\begin{theorem}[Kauffman--Murasugi--Thistlethwaite]
+A connected reduced alternating knot diagram with $c$ crossings has Jones polynomial span $c$ in the variable $t$. In particular that diagram realizes the knot's crossing number.
+\end{theorem}
+\begin{proof}
+The adequacy and checkerboard arguments give bracket span $4c$. Writhe correction does not change span and $t=A^{-4}$ divides span by four. Any other diagram with $c'$ crossings has span at most $c'$. Therefore $c\leq c'$, and our diagram is minimal. The crossingless unknot is a separate immediate case.
+\end{proof}
+
+\begin{example}[Minimality of the trefoil]
+The calculated Jones polynomial $t+t^3-t^4$ has highest exponent $4$, lowest exponent $1$ and span $3$. Every diagram of the trefoil must have at least three crossings. Its standard diagram has three, so its crossing number is exactly three. This argument does not need us to separately recognize adequacy of the standard trefoil diagram.
+\end{example}
+The figure-eight has Jones polynomial $t^2-t+1-t^{-1}+t^{-2}$ according to our state-sum calculation (see Chapter~\ref{ch:compute}). Its span is four, so the four-crossing braid-closure diagram is also minimal.
+
+\section{Beyond the alternating case}
+For a nonalternating diagram the inequality may be strict because extreme state circles sum to fewer than $c+2$, or terms may cancel. It is not valid to assume a polynomial span equals the crossing number for all knots. Graph-based expansions, including the Tutte polynomial for alternating diagrams, can organize the bracket more efficiently and reveal graph-theoretic information; see \cite{cromwell}.
+
+\exercises
+\begin{enumerate}
+\item Compute the Jones spans for the unknot, trefoil, figure-eight and mirror trefoil.
+\item A knot has Jones polynomial with highest exponent $7$ and lowest $-3$. Give a lower bound on its crossing number.
+\item Explain why the count of faces of a connected four-valent plane graph with $c>0$ vertices is $c+2$.
+\item Prove that multiplying a nonzero Laurent polynomial by a monomial does not change its span.
+\item Color the regions of the trefoil in checkerboard fashion and draw both Tait graphs.
+\item Why is the presence of a nugatory crossing an obstacle to the leading-term argument?
+\end{enumerate}
