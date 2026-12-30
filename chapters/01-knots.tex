@@ -47,6 +47,60 @@ where $R>r>0$, and $p,q$ are positive relatively prime integers. The curve stays
 \section{The classification problem}
 We seek methods to decide whether two given knots are equivalent. An \emph{invariant} $I$ assigns a value with $K\sim L\Rightarrow I(K)=I(L)$. Different values prove distinct knot types. Equal values usually fail to prove equivalence: a useful invariant can discard information. An explicit sequence of allowed deformations, on the other hand, can demonstrate equivalence. Much of this text is the interplay between positive certificates of sameness and negative certificates of difference.
 
+\section{Parameters, smoothness, and polygonal knots}
+The same geometric loop can be described by many parametrizations. If $h:S^1\to S^1$ is a homeomorphism, then $K\circ h$ and $K$ have identical images. For oriented knots we restrict to orientation-preserving changes of parameter. This distinction matters: the orientation of the curve is an additional piece of information, whereas its speed is not.
+
+One can work with polygonal knots by joining a cyclic list of vertices $v_0,\ldots,v_{N-1}$ by straight segments in $\R^3$ (including $v_{N-1}$ to $v_0$). Consecutive segments meet only at the shared endpoint, and nonconsecutive segments must be disjoint. These conditions guarantee an embedded copy of a circle. Smooth curves can also be used; in the tame setting one may represent their knot types polygonally after an appropriate isotopy. Wild embeddings, with endlessly accumulated local knotting, are excluded from the book because finite diagrams need not describe them.
+
+\begin{example}[An embedding versus an immersed loop]
+Take the polygon with vertices $(0,0,0),(1,1,0),(0,1,0),(1,0,0)$. Its first and third edges intersect at $(1/2,1/2,0)$, so it is not a knot. Raise the third and fourth vertices to height one. The first and third projected edges still meet in the plane, but the spatial points above that intersection now lie at different heights. The original projected crossing has become an over-under crossing in an embedded polygon.
+\end{example}
+This demonstrates why a crossing in a drawing is not a crossing of the knot itself.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+\begin{scope}
+\draw[blue!65!black,thick] (0,0)--(1,1)--(0,1)--(1,0)--cycle;
+\fill[red!75!black] (.5,.5) circle(1.6pt);
+\node at (.5,-.26) {intersection};
+\end{scope}
+\begin{scope}[xshift=3.1cm]
+\draw[blue!65!black,thick] (0,0)--(1,1)--(0,1)--(1,0)--cycle;
+\draw[white,line width=6pt] (.34,.66)--(.66,.34);
+\draw[blue!65!black,thick] (.34,.66)--(.66,.34);
+\node at (.5,-.26) {over-under information};
+\end{scope}
+\end{tikzpicture}
+\caption{An intersecting planar polygon and a regular diagram of a loop lifted into space. The second picture alone does not assert nontrivial knotting.}
+\end{figure}
+
+\section{Homotopy is not isotopy}
+All loops in $\R^3$ can be homotoped to a point. For instance,
+\[
+F(\theta,s)=(1-s)K(\theta)+s(0,0,0)
+\]
+is a continuous contraction. At $s=1$ it is not an embedding; more generally a homotopy between two embeddings is allowed to pass through nonembeddings. An isotopy of embeddings forbids such collisions at every intermediate time. An ambient isotopy is stronger in its formulation, because it moves the whole space rather than just the curve. For smooth compact embedded curves, the isotopy extension theorem allows a suitably smooth isotopy of the curves to extend to an ambient isotopy. We state this standard result rather than prove it.
+
+\begin{example}[Explicit isotopies]
+Translation by a vector $v$ is realized by $H_s(x)=x+sv$. Rotation through angle $s\alpha$ about the $z$-axis is realized by the matrix
+\[
+\begin{pmatrix}\cos s\alpha&-\sin s\alpha&0\\
+\sin s\alpha&\cos s\alpha&0\\0&0&1\end{pmatrix}.
+\]
+Both are invertible at every time. Uniform positive scaling is another valid isotopy. In contrast, contracting the entire space using $H_s(x)=(1-s)x$ fails at $s=1$: all points of space have the same image. In using a formula for an isotopy, always exhibit the inverse or explain why the map remains a homeomorphism.
+\end{example}
+
+\section{Why work in the three-sphere?}
+The three-sphere can be described as the unit sphere in $\R^4$,
+$S^3=\{(x_1,x_2,x_3,x_4):\sum x_i^2=1\}$.
+Stereographic projection identifies it minus one point with $\R^3$. Thus compactifying $\R^3$ by a point at infinity makes $S^3$. A compact knot misses some point of $S^3$, so it can be studied in a copy of ordinary space. Working in the three-sphere avoids treating infinity as a special boundary and is particularly convenient for knot exteriors and torus knots.
+
+For the introductory diagram arguments, one can imagine using a large ball containing the knot and all the relevant local motions. Passing strands through the point at infinity is unnecessary. Later, regarding a torus as the common boundary of two solid tori in $S^3$ will explain the symmetry of torus knots.
+
+\section{Two sorts of mathematical certificates}
+Suppose two diagrams $D$ and $D'$ are presented. A certificate of equivalence could consist of a numbered sequence of legal local moves. Each move can be checked without knowing the final outcome. A certificate of inequivalence can instead consist of different values of an invariant, together with a proof of its invariance. These are asymmetric tasks. Trying a hundred simplifications without success is not an inequivalence certificate; computing identical invariants is not an equivalence certificate. The rest of the textbook develops both kinds of certificates and explains their limits.
+
 \exercises
 \begin{enumerate}
 \item Show directly that $H_s(x,y,z)=((1+s)x,y,z)$ is an ambient isotopy and state what it does to the unit circle.
@@ -55,4 +109,7 @@ We seek methods to decide whether two given knots are equivalent. An \emph{invar
 \item For $p=3,q=5$, prove that the torus parametrization is one-to-one on $S^1$. How many times does it wind in each angular direction?
 \item Make two closed string models, one unknotted and one trefoil. Draw two very different planar views of each. Identify which crossings are projection artifacts.
 \item Explain why component count is an invariant but length is not.
+\item Show that the affine map $(x,y,z)\mapsto(x+s y,y,z)$ defines an ambient isotopy for $0\leq s\leq1$ by writing the inverse.
+\item Explain why a homotopy by straight-line contraction does not prove that every knot is unknotted.
+\item In the lifted polygon example, compute the two spatial points projecting to $(1/2,1/2)$. Are they equal?
 \end{enumerate}

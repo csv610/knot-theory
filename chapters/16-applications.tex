@@ -28,6 +28,32 @@ A rigorous undergraduate project should include a question, a precise representa
 \section{A model research report}
 For a project about colorability, pose the question: among a documented finite set of braid words that close to knots, which are nontrivially $3$-colorable? First filter by permutation cycle count. Solve the coloring system exactly for each input, measure total and nonconstant counts, compare known examples, and record program version and dataset conventions. Group mathematical claims by strength: a difference proves the closures distinct, an equality does not identify them. A reproducible result includes input words, algorithm, tests, output table, and enough information for another student to repeat the experiment.
 
+\section{A miniature research project: compare exact invariants}
+Suppose the question is whether inexpensive color counts help organize a collection of closed braid words before a more expensive Jones computation. A reproducible project can proceed as follows.
+\begin{enumerate}
+\item Choose an explicit finite collection, such as all words of length four on three strands with letters in $\{1,-1,2,-2\}$.
+\item Keep only those words with one closure component according to the permutation cycles.
+\item For each retained word, compute its Fox coloring counts modulo three and five by finite-field elimination.
+\item Compute its exact Jones polynomial and group words with equal values.
+\item Within each coloring-count bin, identify examples whose Jones polynomials differ. These provide verified examples of inequivalent knots that the two chosen color counts do not distinguish.
+\end{enumerate}
+This experiment can be reproduced using \texttt{experiments.py}. It reports representation counts and invariant bins rather than claiming full classification. In a written report show at least one representative comparison explicitly, explain the reason different Jones values prove inequivalence, and note why identical values are inconclusive. The computational result is useful even if the dataset is intentionally small.
+
+\section{A project on geometry and numerical data: safe diagram sampling}
+The companion program \texttt{geometry\_lab.py} implements an educational numerical version of this procedure (without isotopy certification). A second project starts with a polygonal representation of a closed curve, perhaps sampled from the torus coordinates of Chapter~\ref{ch:knots}. Choose a generic projection direction. For every pair of nonconsecutive projected segments, solve the two-dimensional linear system for their intersection parameters. If both parameters lie strictly between zero and one, there is a projected transverse double point. Interpolate the two three-dimensional heights at the intersection and classify which segment passes over. Compute the oriented sign by the tangent determinant rule.
+
+There are numerical pitfalls. If segments are nearly parallel, the determinant of the intersection system may be close to zero. If projected vertices coincide with crossing points or if three projected segments cross at the same point, the diagram is not regular. A robust implementation detects such degeneracies and samples a new direction or uses certified arithmetic. It should not classify a nearly ambiguous height comparison as an exact over-under crossing. A polygonal approximation may also have a different knot type from an intended smooth curve if too coarse. Test on known tame examples, refine sampling, and compare across multiple generic projections, but distinguish numerical evidence from a proof of isotopy.
+
+\section{Physical modeling and closure uncertainty}
+Imagine taking a long open chain and joining its ends using a distant closure arc. Different closure arcs can create different closed knots; therefore a single classification should not be reported as intrinsic topology of the original open chain. One experimental protocol is to select several precisely defined closures, compute invariants for each closed curve, and report the observed frequencies. Such frequencies describe the chosen closure method and input ensemble. They are not universal probabilities of knotting and may depend on the placement of endpoints and on how sampling directions were chosen.
+
+In molecular topology there is likewise a distinction between a topological model and an experimental observation. A crossing change in a diagram represents an abstract strand passage; a biological mechanism may have additional geometric restrictions, catalysis, direction preferences, and boundary conditions. A mathematical result constrains possible changes but does not, by itself, identify an enzyme or predict a biological outcome. This principle generalizes to other applied fields: the scope of the model should be made explicit.
+
+\section{Suggested evaluation rubric}
+A strong capstone should make mathematical reasoning at least as important as implementation. One possible assessment awards equal credit to a precise question and data definition; a justified algorithm or theorem; reproducible evidence including tests; and an honest discussion of limitations. A successful project need not discover a new knot type. It may establish an exact relation for a family, reproduce a known computation from first principles, expose a bug in an assumed procedure, or demonstrate the failure of a weaker invariant in a finite dataset.
+
+A report should provide the signed generators, conventions for polynomials and orientations, program version, and exact outputs. It should separate statements proved analytically from statements tested computationally. For example, passing all examined pairs is a test result; invariance under all Reidemeister moves requires a mathematical argument. These habits of precision transfer from knot theory to many areas of experimental mathematics.
+
 \exercises
 \begin{enumerate}
 \item Describe why a classical knot invariant can be well defined for circular DNA but not for an arbitrary open chain without extra choices.
@@ -35,4 +61,7 @@ For a project about colorability, pose the question: among a documented finite s
 \item Explain why probabilities cannot generally be assigned by treating bracket coefficients as ordinary nonnegative weights.
 \item Propose a finite dataset and a testable question for an invariant-comparison experiment.
 \item For your chosen project, define what counts as evidence for equivalence and what counts as evidence for inequivalence.
+\item Design a project to compare Fox determinants and Jones spans for the first five positive odd powers of a two-strand braid.
+\item Explain why detecting a nearly collinear crossing numerically is not the same as validating a knot diagram.
+\item Write a one-page project plan that includes a known benchmark, one metamorphic test, a hypothesis and a limitation.
 \end{enumerate}

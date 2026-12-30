@@ -52,6 +52,45 @@ The figure-eight has Jones polynomial $t^2-t+1-t^{-1}+t^{-2}$ according to our s
 \section{Beyond the alternating case}
 For a nonalternating diagram the inequality may be strict because extreme state circles sum to fewer than $c+2$, or terms may cancel. It is not valid to assume a polynomial span equals the crossing number for all knots. Graph-based expansions, including the Tutte polynomial for alternating diagrams, can organize the bracket more efficiently and reveal graph-theoretic information; see \cite{cromwell}.
 
+\section{Drawing and interpreting Tait graphs}
+A checkerboard coloring is possible because crossing a strand changes the region color. Traversing any closed path in the plane disjoint from crossings intersects a closed projection an even number of times modulo two, so the color reached is independent of the path chosen. To form a Tait graph, put one vertex into each black region, then connect vertices across each crossing by an edge. If the opposite black sectors lie in one region the edge is a loop. The same construction for white regions gives the planar dual.
+
+For a standard alternating trefoil the two checkerboard graphs can be taken as a triangle and two vertices joined by three parallel edges. They are planar duals. The triangle has three vertices and three edges; its two faces correspond to the two vertices of the dual. The parallel-edge graph has two vertices and three edges; its three faces correspond to the three vertices of the triangle. The combined vertex counts sum to five, agreeing with $c+2=5$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1, every node/.style={circle,fill=blue!65!black,inner sep=1.8pt}]
+\node(A) at(-1,0){};\node(B) at(1,0){};\node(C)at(0,1.2){};
+\draw[blue!65!black,thick](A)--(B)--(C)--cycle;
+\begin{scope}[xshift=4.5cm]
+\node(D)at(-1,.6){};\node(E)at(1,.6){};
+\draw[blue!65!black,thick](D)--(E);
+\draw[blue!65!black,thick](D)to[bend left=43](E);
+\draw[blue!65!black,thick](D)to[bend right=43](E);
+\end{scope}
+\end{tikzpicture}
+\caption{Two dual Tait graphs for an alternating trefoil diagram. Parallel edges in the right graph represent distinct crossings; they must not be collapsed into one edge.}
+\end{figure}
+
+\section{A bridge to graph polynomials and determinants}
+A spanning tree of a connected graph is a connected subgraph on all vertices having no cycles. For the triangle there are three spanning trees, each omitting one edge. The two-vertex graph with three parallel edges also has three spanning trees, each selecting a single edge. For a connected alternating knot diagram, a classical theorem identifies the knot determinant with the number of spanning trees of either checkerboard graph (see \cite{cromwell,lickorish}). This can be proved using the Goeritz matrix for a checkerboard surface and the matrix-tree theorem. Hence the trefoil determinant is three once again, independently of the Fox matrix or the Seifert polynomial computation.
+
+The matrix-tree theorem computes the tree count using an integer determinant. A graph Laplacian has degree on the diagonal and negative edge multiplicity off diagonal (loops do not contribute). Deleting any one row and its column gives a matrix whose determinant is the spanning-tree count. For the triangle,
+\[
+L=\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix},
+\qquad
+\det L_{\text{reduced}}=3.
+\]
+The coincidence with the earlier trefoil coloring matrix is striking, although a general Fox matrix is not itself a graph Laplacian. For nonalternating diagrams the Goeritz form includes crossing-dependent signs, so the unsigned tree count alone does not in general equal the knot determinant.
+
+\section{Sharpness and cancellation}
+The all-$A$ and all-$B$ states supply upper bounds on polynomial exponents; a single state's extreme term may vanish after combining the other contributions. Adequacy prevents this at the relevant end. Consider the bracket of a positive twist of the unknot: it is $-A^3$, a single monomial, even though its diagram has one crossing. After writhe normalization it becomes one. Its span is zero rather than four, demonstrating that the general span bound can be strict. This example also shows why a reduced-diagram hypothesis is crucial.
+
+For connected sums of knots, the span of the Jones polynomial is additive because both leading and trailing coefficients multiply without cancellation at the extreme exponents. If two knots have alternating minimal diagrams or otherwise saturate the span bound, their connected sum also saturates it: the diagram construction gives the matching upper bound. This is a useful special case of additivity of crossing number and follows directly from the material in this chapter, without assuming the corresponding statement for all knots.
+
+\section{Checklist for a minimality proof}
+First determine the polynomial of a given knot with the declared conventions. Then compute its extreme exponents after combining like terms. Prove that the span of any diagram cannot exceed four times its crossing count in the bracket variable, or the count itself in the Jones variable. Finally exhibit a diagram with exactly the resulting lower bound. For a connected reduced alternating diagram the equality theorem automatically combines these steps. For nonalternating cases, a lower bound that falls short of the best known diagram should be reported as a bound, not a value.
+
 \exercises
 \begin{enumerate}
 \item Compute the Jones spans for the unknot, trefoil, figure-eight and mirror trefoil.
@@ -60,4 +99,7 @@ For a nonalternating diagram the inequality may be strict because extreme state 
 \item Prove that multiplying a nonzero Laurent polynomial by a monomial does not change its span.
 \item Color the regions of the trefoil in checkerboard fashion and draw both Tait graphs.
 \item Why is the presence of a nugatory crossing an obstacle to the leading-term argument?
+\item Write the Laplacian of the graph consisting of two vertices and three parallel edges. Compute its spanning-tree count.
+\item Suppose a knot has a diagram with eleven crossings and a Jones polynomial of span eleven. Prove that the diagram is minimal.
+\item Prove that if two knots each saturate their Jones span lower bound, then their connected sum also saturates it.
 \end{enumerate}

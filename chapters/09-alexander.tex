@@ -76,6 +76,51 @@ The abelianization homomorphism $G(K)\to\Z$ defines an infinite cyclic cover of 
 
 The symmetric Alexander polynomial is unchanged by mirroring or reversing a knot. Connected sums multiply it because boundary-connecting surfaces gives a block diagonal Seifert matrix. It is not complete and does not detect every nontrivial knot. In particular a polynomial equal to $1$ gives no positive lower bound for genus.
 
+\section{Seeing the effect of stabilization algebraically}
+The elementary enlargement used in S-equivalence has a particularly instructive block calculation. Suppose $V$ is of size $2g$ and, for integer column vectors $u,v$ and an integer $d$, form
+\[
+V'=\begin{pmatrix}V&u&0\\ v^{\mathsf T}&d&0\\0&1&0\end{pmatrix}.
+\]
+This is one of the standard types of elementary enlargement. It is not merely adjoining two zero rows, which would make the knot's intersection form degenerate. Compute
+\[
+V'-tV'^{\mathsf T}
+=\begin{pmatrix}
+ V-tV^{\mathsf T}&u-tv&0\\
+ v^{\mathsf T}-tu^{\mathsf T}&d(1-t)&-t\\
+ 0&1&0
+\end{pmatrix}.
+\]
+Expansion along the final row and then along the final column of the remaining minor gives exactly $t\det(V-tV^{\mathsf T})$. A Laurent unit is therefore introduced. The other basic enlargement has the transposed coupling and gives an analogous unit. The geometric theorem relating Seifert surfaces through such algebraic operations is nontrivial, but this determinant argument makes the algebra behind it explicit.
+
+\begin{example}[Changing a basis]
+For the trefoil choose the unimodular change $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Then
+\[
+PVP^{\mathsf T}=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+The associated determinant is again $(1-t)^2+t$. Although the entries of the new Seifert matrix differ from the original, the polynomial does not. This is the expected behavior of an invariant constructed from a basis-dependent matrix.
+\end{example}
+
+\section{Alexander polynomials of torus knots}
+For coprime positive integers $p,q$, a standard application of the covering-space or Fox-calculus construction gives
+\[
+\Delta_{T(p,q)}(t)\doteq
+\frac{(t^{pq}-1)(t-1)}{(t^p-1)(t^q-1)}.
+\]
+This formula is quoted from the classical theory; see the development in \cite{rolfsen,gridhomology}. The quotient is an integer polynomial, not an approximation or a rational invariant. Indeed $(t^p-1)$ and $(t^q-1)$ have greatest common divisor $t-1$ for coprime $p,q$, and both divide $t^{pq}-1$. Their least common multiple therefore divides it. The numerator cancels the additional factor $t-1$ in the denominator, proving the assertion using polynomial division.
+
+For $T(2,5)$ the quotient simplifies to
+\[
+\frac{t^5+1}{t+1}=t^4-t^3+t^2-t+1.
+\]
+Normalize by multiplying by $t^{-2}$, obtaining $t^2-t+1-t^{-1}+t^{-2}$. Its breadth is four and its value at $-1$ is five in absolute value. The positive braid surface has genus two, so the breadth lower bound proves its genus is exactly two. For general coprime $p,q$, the quotient has constant coefficient one and degree $(p-1)(q-1)$, so the same argument verifies the genus formula in Chapter~\ref{ch:surfaces}. These are examples where an algebraic invariant exactly measures a geometric minimum.
+
+\section{From symmetric coefficients to Conway coefficients}
+For a knot, put $x=t+t^{-1}$. Every symmetric Laurent polynomial is an ordinary polynomial in $x$: the symmetric combinations $t^k+t^{-k}$ satisfy the recurrence $S_0=2$, $S_1=x$, $S_{k+1}=xS_k-S_{k-1}$. If $z=t^{1/2}-t^{-1/2}$ then $x=z^2+2$. Replacing each symmetric pair by this recurrence and substituting gives the Conway polynomial. The trefoil's $t+t^{-1}-1$ becomes $1+z^2$; the cinquefoil's $t^2+t^{-2}-t-t^{-1}+1$ becomes
+\[
+(x^2-2)-x+1=x^2-x-1=1+3z^2+z^4.
+\]
+This is an exact algebraic conversion, implemented in \texttt{code/polynomial\_lab.py}. It does not require constructing the skein tree, but the result can be checked against the independent skein construction in Chapter~\ref{ch:homfly}.
+
 \exercises
 \begin{enumerate}
 \item Expand both determinant calculations independently. Verify their symmetry and normalization.
@@ -85,4 +130,7 @@ The symmetric Alexander polynomial is unchanged by mirroring or reversing a knot
 \item Prove multiplicativity under connected sum using the block determinant.
 \item Explain why equality of Alexander polynomials of the right- and left-handed trefoils does not imply equivalence.
 \item Design an exact polynomial determinant routine and test it on both examples. Avoid floating-point coefficients.
+\item Use the positive torus formula to compute the Alexander polynomial of $T(2,7)$ and give its genus lower bound.
+\item Show by expansion that $\det(V'-tV'^{\mathsf T})=t\det(V-tV^{\mathsf T})$ for the block enlargement in this chapter.
+\item Convert $3-t-t^{-1}$ and $t^2-t+1-t^{-1}+t^{-2}$ to Conway polynomials using $x=z^2+2$.
 \end{enumerate}

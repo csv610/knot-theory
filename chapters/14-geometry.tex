@@ -35,6 +35,41 @@ The boundary of the four-dimensional ball $B^4$ is $S^3$. A knot is smoothly sli
 \section{Exploration and further reading}
 Geometry and algebra give complementary perspectives. A braid is a finite combinatorial input; a complement is a space with loops, surfaces and potentially a rigid metric. The same knot can be investigated using either. See \cite{rolfsen,lickorish} for topology and \cite{thurston} for geometric background. The advanced claims in this chapter are signposts, not substitutes for the hypotheses and proofs in a more advanced course.
 
+\section{An explicit model of the unknot exterior}
+Regard $S^3$ as the set of $(z_1,z_2)\in\mathbb C^2$ with $|z_1|^2+|z_2|^2=1$. The circle $z_2=0$ is a standard unknot. The region $|z_2|\leq 1/\sqrt2$ is a solid torus with core this circle: the argument of $z_1$ gives the circle coordinate and $z_2$ gives the disk coordinate. Its complement with shared boundary, $|z_1|\leq1/\sqrt2$, is a second solid torus, now with coordinate roles exchanged. Both meet on a torus at $|z_1|=|z_2|=1/\sqrt2$.
+\[
+S^3=N(U)\cup_{\partial N(U)}E(U).
+\]
+This explains why the unknot exterior has fundamental group $\Z$, although the knot itself has been removed. It also makes the longitude-meridian interchange in the two solid tori explicit. The meridian of $N(U)$ follows the argument of $z_2$ and becomes a longitude of the exterior solid torus; the preferred longitude of $N(U)$ bounds a disk in that exterior.
+
+\section{Slopes on a boundary torus}
+A simple essential closed curve on a torus has homology class $p\mu+q\lambda$ for coprime integers $p,q$, determined up to simultaneous sign for an unoriented curve. One can represent the torus as a square whose opposite sides are identified. A straight line of primitive integer direction $(p,q)$ on the covering plane projects to a closed embedded curve because the first return to its starting point occurs after one primitive lattice displacement. Nonprimitive multiples trace the same geometric slope repeatedly rather than defining a new embedded curve.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2]
+\draw[thick,gray] (0,0) rectangle (1,1);
+\draw[blue!65!black,thick,-{Stealth}] (0,0)--(.5,1);
+\draw[blue!65!black,thick,-{Stealth}] (.5,0)--(1,1);
+\draw[gray,-{Stealth}](.15,-.12)--(.8,-.12);
+\draw[gray,-{Stealth}](-.12,.15)--(-.12,.8);
+\node at (.48,-.25) {$\mu$};\node at (-.27,.5) {$\lambda$};
+\end{tikzpicture}
+\caption{A square model of the torus with opposite sides identified. A primitive slope winds once in the horizontal direction and twice vertically. The segments join across the boundary, not at a crossing.}
+\end{figure}
+The torus-knot parametrizations in Chapter~\ref{ch:knots} can be understood via these slopes. The core winding and meridional winding count different directions, and swapping the two solid tori interchanges them.
+
+\section{Dehn filling as gluing}
+A compact knot exterior has torus boundary. To form a closed three-manifold one can glue in a solid torus, choosing a primitive slope on the boundary of the exterior to become the boundary of a meridian disk in the new solid torus. This is Dehn filling. The original $S^3$ is recovered by filling along the original meridian. Different slopes can produce different manifolds. At the level of fundamental groups, attaching the meridian disk imposes the relation that the chosen slope loop becomes trivial (more precisely it is killed along with its normal closure). This is a useful link between surgery and group presentations. The full classification of resulting manifolds requires substantial three-manifold theory.
+
+\section{What volume and genus measure}
+Hyperbolic volume measures geometry of the complement, whereas crossing number describes the smallest planar diagram and genus describes the topology of a spanning surface. None of these definitions is the same as the physical thickness, energy, or length of a rope. In particular, two different knots can have the same genus even if their complements have very different geometry. A numerical volume approximation should not be called a certified topological invariant unless the complete hyperbolic structure and the reliability of the approximation are addressed. Software can search for ideal decompositions, solve gluing equations, and estimate volume, but the correctness of a numerical solution alone is a separate question.
+
+The figure-eight is a helpful benchmark: each of its two regular ideal tetrahedra has volume about $1.01494$, giving $2.02988$. Finding two tetrahedra in a diagrammatic decomposition would not by itself prove completeness or regularity; the gluing and metric conditions are needed.
+
+\section{Concordance as a different equivalence problem}
+Knots $K$ and $J$ in $S^3$ are smoothly concordant if they cobound a smoothly embedded annulus in $S^3\times[0,1]$, with one knot on each end. Isotopic knots are concordant (trace the isotopy in the product), but the converse is false. The square knot provides an example: it is not an unknot, yet it bounds a slice disk and is concordant to the unknot. Therefore a three-dimensional invariant such as crossing number generally does not descend to concordance classes. The smooth four-ball genus and classical signature give geometric obstructions to sliceness; they answer a new problem and must not be confused with the classical isotopy classification.
+
 \exercises
 \begin{enumerate}
 \item Explain why a meridian and longitude are independent cycles on the boundary torus.
@@ -43,4 +78,7 @@ Geometry and algebra give complementary perspectives. A braid is a finite combin
 \item If $g(K)=3$ and $\sigma(K)=4$, give bounds for $g_4(K)$.
 \item Why does the Jones polynomial alone not determine whether a knot exterior has a hyperbolic metric?
 \item Research ideal tetrahedra or satellite constructions and prepare a diagrammatic presentation with references.
+\item On the square model of a torus, draw a primitive slope $(2,3)$. Explain why $(4,6)$ is not a new primitive slope.
+\item What filling slope recovers $S^3$ from a knot exterior? Explain its effect on the fundamental group.
+\item Why does the square knot show that concordance and isotopy are distinct equivalence relations?
 \end{enumerate}

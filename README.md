@@ -2,9 +2,9 @@
 
 An original, proof-oriented undergraduate textbook for a one-semester course in mathematics or computer science. The book begins with closed curves and knot diagrams, develops classical geometric and algebraic invariants, explains the construction of knot polynomials from first principles, and culminates in computational experiments and applications.
 
-**[Read the compiled textbook (PDF)](knot-theory.pdf)** · **[Curriculum and reference comparison](CURRICULUM.md)** · **[Computational laboratory](code/knotlab.py)**
+**[Read the compiled textbook (PDF)](knot-theory.pdf)** · **[Curriculum and reference comparison](CURRICULUM.md)** · **[Computational laboratory](code/README.md)**
 
-The first draft is intended for students with introductory proof-writing and linear algebra. Group theory and topology are introduced as needed. The curriculum is informed by university course descriptions and established knot-theory texts, not affiliated with or endorsed by any institution.
+The textbook is intended for students with introductory proof-writing and linear algebra. Group theory and topology are introduced as needed. The curriculum is informed by university course descriptions and established knot-theory texts, not affiliated with or endorsed by any institution.
 
 ## Contents
 
@@ -38,6 +38,7 @@ The first draft is intended for students with introductory proof-writing and lin
 - [Mathematical toolkit](appendices/algebra.tex)
 - [Selected exercise solutions](appendices/solutions.tex)
 - [Glossary and formula guide](appendices/glossary.tex)
+- [Python workshop](appendices/python.tex)
 - [References](references.tex)
 
 ## Build the textbook
@@ -52,7 +53,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 If latexmk is unavailable, run pdflatex main.tex at least twice so the table of contents and cross-references resolve. The generated main.pdf is the local build output; knot-theory.pdf is the checked-in reading copy.
 
-## Computational laboratory
+## Expanded computational laboratory
 
 Python 3.10+; no third-party packages required. Positive generators indicate the left strand passing over the right. Jones polynomial coefficients are exact integers with exponents first expressed in A, then in t = A^(-4).
 
@@ -67,8 +68,16 @@ python3 -m unittest discover -s code -v
 
 Expected results: Jones trefoil t + t^3 - t^4, figure-eight t^2 - t + 1 - t^(-1) + t^(-2), nine trefoil 3-colorings, a single figure-eight component, and a Hopf linking matrix with off-diagonal entries one.
 
+See the full [Python companion guide](code/README.md). The expanded programs provide:
+
+- [Fox coloring](code/fox.py): exact arc matrix, Gaussian elimination, transfer method, Bareiss determinant.
+- [Braid tools](code/braid_tools.py): local certificates, inverse, torus words and canonical genus.
+- [Polynomial laboratory](code/polynomial_lab.py): explicit state histograms, torus Alexander, Conway conversion, two-strand HOMFLY-PT and independent specialization checks.
+- [Geometry laboratory](code/geometry_lab.py): sample torus curves, inspect numerical projections and export polygon coordinates.
+- [Experiments](code/experiments.py): compare invariants over small braid datasets and export JSON.
+
 The exact bracket state sum is exponential; it intentionally rejects inputs beyond a small classroom limit. It is not a general knot-equivalence solver. The Alexander calculation is available as a Python function accepting a small Seifert matrix; the student must construct that matrix from a surface.
 
 ## Editorial status
 
-First complete draft of a concise course text, December 2026. All sixteen chapters contain full prose, worked calculations or proofs, and exercises. The deeper classification and geometric topology results are stated with references rather than proved in full. Selected solutions are provided, not a complete instructor's manual. External mathematical peer review, expanded example sets and a comprehensive index would be valuable before a formal published edition.
+Expanded draft edition, December 2026. All sixteen chapters have been substantially enlarged with more complete calculations, proofs, geometric explanations, research-oriented examples, additional exercises, and a Python workshop appendix. All sixteen chapters contain full prose, worked calculations or proofs, and exercises. The deeper classification and geometric topology results are stated with references rather than proved in full. Selected solutions are provided, not a complete instructor's manual. External mathematical peer review, expanded example sets and a comprehensive index would be valuable before a formal published edition.

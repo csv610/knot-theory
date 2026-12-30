@@ -57,6 +57,47 @@ The determinant is related to the Alexander polynomial by $\det(K)=|\Delta_K(-1)
 \section{What colorings cannot do}
 Both mirror trefoils have identical Fox coloring counts because reflection converts the local formula to its inverse, which is the same operation. Their equality of determinant is not proof that the knots are isotopic. Many distinct knots also have determinant $1$. We need more information than a single evaluation of a polynomial.
 
+\section{Row reduction and the space of colorings}
+The trefoil matrix over $\F_3$ has every entry congruent to $-1$. Multiplying its first row by $-1$, then subtracting multiples of it from the others, gives
+\[
+\begin{pmatrix}1&1&1\\0&0&0\\0&0&0\end{pmatrix}.
+\]
+There is one pivot, hence two free variables. Taking $a=u$, $b=v$, $c=-u-v$ describes all nine solutions. The constant solutions occur precisely when $u=v$. This example illustrates the distinction between the rank of the integer matrix, the rank computed over a finite field, and the dimension of the solution space. Over $\R$, its rank is two and the only solutions are constant. Over $\F_3$ the rank drops to one, revealing knotting information.
+
+For any oriented knot, adding a constant to every color preserves the equations. Fixing the color of one arc to zero gives a bijection between all colorings and pairs consisting of a constant in $\Z/m\Z$ and a coloring with that chosen arc zero. Thus total color counts are multiples of $m$. A nonconstant coloring exists if the total count exceeds $m$. Counting only distinct color labels or only surjective colorings is a different problem.
+
+\section{The two-strand braid as a linear transformation}
+A positive downward braid crossing maps the two incoming colors $(a,b)$ to $(2a-b,a)$. Its integer matrix is
+\[
+T=\begin{pmatrix}2&-1\\1&0\end{pmatrix}
+=I+N,\qquad N=\begin{pmatrix}1&-1\\1&-1\end{pmatrix},
+\quad N^2=0.
+\]
+Consequently $T^k=I+kN$ for every integer $k$, positive, zero, or negative. The closure of the power with $k$ crossings imposes equal top and bottom values:
+\[
+k(a-b)=0\pmod m.
+\]
+Choose $b$ freely. The allowed differences $a-b$ number $\gcd(|k|,m)$, since the kernel of multiplication by $k$ on $\Z/m\Z$ has that order (for $k=0$, it is all $m$ residues). The total Fox coloring count of the closed two-strand braid is
+\[
+m\,\gcd(|k|,m).
+\]
+For a trefoil $k=3$, this count is nine modulo three, five modulo five, and eighteen modulo six as previously found. For the cinquefoil $k=5$ it is twenty-five modulo five. The derivation avoids modular division by nonunits and works for composite moduli, not just prime fields.
+
+\section{Computing color counts for the figure-eight}
+Let the top colors of $(\sigma_1\sigma_2^{-1})^2$ be $(a,b,c)$. Applying the crossing rule throughout gives the following successive triples:
+\begin{align*}
+ &(2a-b,a,c),\\
+ &(2a-b,c,2c-a),\\
+ &(4a-2b-c,2a-b,2c-a),\\
+ &(4a-2b-c,2c-a,4c-4a+b).
+\end{align*}
+Closing the braid imposes three equations from equality to $(a,b,c)$. The third equation is dependent on the first two. Set $c=0$ using the constant-shift symmetry. Then the first two equations give $3a-2b=0$ and $-a-b=0$. Hence $b=-a$ and $5a=0$ modulo $m$; the third is then also satisfied. The number of colorings is $m\gcd(5,m)$. In particular there are twenty-five modulo five and three modulo three. This independently proves that the figure-eight differs from the unknot and from the trefoil.
+
+\section{Algorithm: finite-field elimination}
+For a matrix $M$ with entries in $\Z$, reduce its entries modulo a prime $p$. Scan columns from left to right, looking among unused rows for a nonzero entry. Swap that row into the pivot position; multiply it by the modular inverse of its pivot; subtract appropriate multiples from the other rows. After all columns have been scanned, the number of pivots equals rank. Over a prime field inverses always exist for nonzero entries. For composite $m$, a nonzero pivot might be a zero divisor, so the procedure as stated is invalid.
+
+One can obtain the fixed-point matrix directly from a braid word by applying the crossing matrices to each standard basis vector of $\F_p^n$. Alternatively construct the Fox arc matrix from crossing labels. The companion module \texttt{code/fox.py} implements both approaches, as well as an exact integer determinant for a reduced arc matrix. Comparing two independent calculations makes a useful software test: the two counts must agree on the same closed braid even though the matrices have different dimensions.
+
 \exercises
 \begin{enumerate}
 \item Count trefoil colorings modulo five and modulo six by solving the three equations.
@@ -65,4 +106,7 @@ Both mirror trefoils have identical Fox coloring counts because reflection conve
 \item Prove that every knot has exactly two Fox colorings modulo two: the crossing rule forces equality of the two underarc colors.
 \item A knot has determinant $15$. Which primes guarantee a nonconstant Fox coloring? Which primes rule one out?
 \item Implement Gaussian elimination over $\F_p$ and compare its result to direct enumeration for $p=3,5,7$.
+\item Use the nilpotent matrix calculation to count Fox colorings of $T(2,7)$ modulo fourteen and modulo five.
+\item Starting from the figure-eight transfer equations, prove that modulo five the choice of a constant and one additional variable determines every coloring.
+\item Run \texttt{fox.py} on the trefoil, figure-eight and unknot with prime modulus three. Compare the matrix ranks and color counts.
 \end{enumerate}

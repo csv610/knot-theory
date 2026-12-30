@@ -82,3 +82,54 @@ Since $t^{-1}-t=-(t^{1/2}-t^{-1/2})(t^{1/2}+t^{-1/2})$, cancellation as a formal
 \section*{Chapter 16}
 \textbf{1.} A closed embedded curve cannot release a knot without an intersection. An open curve's ends can be drawn through loops; any assigned closure may depend on choices outside the observed geometry.
 \par\textbf{3.} State weights contain powers of $\delta=-A^2-A^{-2}$, with negative coefficients, and $A$ is formal. No normalization into probabilities is part of the definition.
+
+\section*{Expanded problem solutions}
+The following answers correspond to selected additional problems at the end of each chapter.
+
+\subsection*{1. What is a knot?}
+The affine shear has inverse $(u,v,w)\mapsto(u-sv,v,w)$. Thus every intermediate map is a homeomorphism and the family is an ambient isotopy. In the lifted polygon, the first edge meets the projection crossing at $(1/2,1/2,0)$ and the third at $(1/2,1/2,1)$; they are distinct spatial points.
+
+\subsection*{2. Diagrams}
+The determinant of the ordered pair $(v_u,v_o)$ is $(-3)(-1)-(-2)(2)=7$, so the crossing is positive. Reversing only the understrand gives $-7$, hence a negative sign. Three positive and one negative curls add two to writhe, giving zero. The curls add four crossings and two Type II insertions add four more, for a total increase of eight.
+
+\subsection*{3. Classification}
+Change any three positive crossings in $\sigma_1^7$ to negative; the resulting exponent is $7-2(3)=1$, whose closure is unknotted. This gives $u\leq3$. A span of seven and a diagram of nine crossings establish only $7\leq c(K)\leq9$.
+
+\subsection*{4. Links}
+The strand permutation of $\sigma_1^2\sigma_2^{-2}$ is identity. The pair $12$ crosses twice positively and the pair $23$ twice negatively, so the off-diagonal entries are $M_{12}=1,M_{23}=-1,M_{13}=0$. Reversal flips signs in a row and column and permutation merely relabels entries; the sum of absolute values over unordered pairs is unchanged.
+
+\subsection*{5. Fox colorings}
+The two-strand formula gives $14\gcd(7,14)=98$ and $5\gcd(7,5)=5$. For the figure-eight, fix the last color to zero. The equations reduce to $b=-a$ and $5a=0$; thus $a$ can be any residue modulo five, while the previously subtracted constant has five possible values, giving $25$ solutions.
+
+\subsection*{6. Braids}
+The negative mixed identity follows by inverting $a^{-1}ba=bab^{-1}$, itself obtained directly from $aba=bab$. The pure braid example has mixed linking number $1$ between the first two components and $-1$ between the last two. Its closure therefore cannot be the three-component unlink, which would be the closure of the identity braid.
+
+\subsection*{7. Surfaces}
+For the twelve-letter five-strand knot, $g(D)=(12-5+1)/2=4$. For $(\sigma_1\sigma_2)^5$ on three strands, $c=10$ and $g(D)=4$. Adding a canceling pair raises the canonical surface genus to five without changing knot type.
+
+\subsection*{8. Groups}
+The abelianization of $\langle x,y\mid x^3=y^4\rangle$ is $\Z^2/\langle (3,-4)\rangle$, isomorphic to $\Z$ since the vector is primitive. Composition with a group isomorphism induces a bijection of homomorphisms into every fixed finite group $Q$, so their cardinality is invariant.
+
+\subsection*{9. Alexander}
+For $T(2,7)$ the unnormalized quotient is $(t^7+1)/(t+1)=t^6-t^5+t^4-t^3+t^2-t+1$. Shift by $t^{-3}$. Breadth six gives genus at least three. The figure-eight converts to $3-(z^2+2)=1-z^2$, and the cinquefoil to $1+3z^2+z^4$.
+
+\subsection*{10. Jones}
+At $t=1$ the skein relation becomes $V_{L_+}(1)=V_{L_-}(1)$. Crossing changes turn a knot into an unknot and preserve its evaluation, yielding one. For a three-component unlink the bracket is $\delta^2$, so its value is $(-2)^2=4$.
+
+\subsection*{11. Alternating diagrams}
+The parallel-edge Laplacian is $\begin{pmatrix}3&-3\\-3&3\end{pmatrix}$; a reduced minor is $(3)$. For a connected sum, polynomial spans add, giving the sum of the crossing numbers as a lower bound when both factors saturate it. The diagram construction supplies the matching upper bound.
+
+\subsection*{12. Symmetry}
+Completing the square gives $3(x+\tfrac23 y)^2-\tfrac13 y^2$ for the proposed form, so its signature is zero. The cinquefoil and figure-eight both have determinant five but genera two and one, respectively, established by their Alexander breadth and explicit Seifert surfaces.
+
+\subsection*{13. Skein theory}
+From $P_1=1$ and $P_0=(a-a^{-1})/z$, the reverse recurrence yields $P_{-1}=a^2-az(a-a^{-1})/z=1$, followed by $P_{-2}=a^2P_0-az$. The result is $(a^3-a)/z-az$. For the mirror identity, replace $a$ by $a^{-1}$ and $z$ by $-z$. Multiplication by $-1$ after exchanging the positive and negative crossing shows the transformed invariant obeys the same normalization and skein relation; uniqueness gives the claimed identity.
+
+\subsection*{14. Geometry}
+Filling the original meridian slope returns the removed tubular neighborhood, hence $S^3$. At the group level one kills the meridian and its normal closure. The slope $(4,6)$ is twice $(2,3)$ and retraces its primitive curve rather than defining another embedded slope.
+
+\subsection*{15. Computation}
+The supplied finite experiment inspects $256$ length-four words on three strands, of which $160$ close to knots. They yield four distinct Jones polynomials. These are counts of words and invariant classes, not prime knot types: equivalent words may differ, and knots may share invariant values.
+
+\subsection*{16. Research}
+A valid family experiment uses $\sigma_1^m$ for $m=1,3,5,7,9$. Predict determinants $m$ (from the torus Alexander polynomial or Fox calculation) and Jones spans $0,3,5,7,9$; the case $m=1$ is an unknot and is not reduced. Cross-check against the exact implementation, and explicitly distinguish a confirmed lower bound from proof of equality with the crossing number.

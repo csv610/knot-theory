@@ -72,6 +72,40 @@ Writhe & $\pm1$ & unchanged & unchanged\\\bottomrule
 \end{center}
 The difference between writhe and crossing count matters later: an invariant under moves II and III but not I is called a regular-isotopy invariant. A writhe correction can sometimes turn it into an ambient-isotopy invariant.
 
+\section{Recovering a knot from a diagram}
+A regular diagram consists of a finite four-valent plane graph at the crossings, together with a choice of overstrand at each vertex and a pairing of opposite half-edges along the continuous curves. To read the components, begin on any edge and follow across each vertex through the opposite half-edge, regardless of whether it passes over or under. Continue until the starting point returns, then repeat with unused edges. Treating the four incident edges as all connected instead would compute the components of the projection graph, not those of the link. The Hopf link illustrates this distinction: its projection graph is connected, but its link has two components.
+
+Here is a constructive way to lift a diagram. Select disjoint small crossing disks. Inside each disk place the overpassing arc at height $+\epsilon$ and the underpassing arc at height $-\epsilon$, smoothly joining their endpoints to the arcs outside. Away from crossing disks the projected edges are disjoint, so they can be assigned interpolated heights without introducing intersections. If two lifts of the same diagram have heights $z_0,z_1$, interpolation $(1-s)z_0+sz_1$ preserves every strict crossing inequality: the difference of two positive numbers remains positive throughout. This yields an isotopy of these lifts. It is this observation, together with isotopy extension in the tame setting, that makes diagrams adequate descriptions of embedded links.
+
+\section{Computing signs using vectors}
+The determinant convention gives a mechanical sign test. Let a crossing's two oriented tangent vectors be $v_o=(p,q)$ and $v_u=(r,s)$, for the over- and understrand respectively. Then
+\[
+\varepsilon=\operatorname{sgn}(rq-sp).
+\]
+For the positive crossing in our braid convention, $v_o=(1,-1)$ and $v_u=(-1,-1)$; the determinant is $2>0$. If the crossing is switched without changing either geometric tangent, the two vectors exchange roles and the determinant negates. A reflection of the page similarly changes the determinant sign if the over-under choices are retained. Reversing the orientation of a whole knot changes both vectors at every crossing, so its writhe is unchanged.
+
+\begin{example}[Signed crossing audit]
+A four-crossing oriented diagram has crossing signs $+,+,-,-$. Its writhe is zero. Insert a positive curl: the new diagram has five crossings and writhe one. Insert a negative curl elsewhere: now there are six crossings and writhe zero. A further Type II insertion gives eight crossings but still writhe zero. All four diagrams represent the same link. The exercise illustrates why equality of writhe is insufficient to guarantee equality of diagrams, and why writhe itself is not a knot invariant.
+\end{example}
+
+\section{Using the moves correctly}
+The most common error in recognizing Type II is confusing two crossings that can be canceled with two that merely look adjacent. One strand must pass over at both crossings (or under at both). If it passes over at one and under at the other, pulling the parallel strands apart would require passing one through the other. In braid notation the legal cancellation is a crossing followed by its inverse; two equal crossings may create a Hopf link when closed and cannot generally cancel.
+
+For Type III, think of three strands at different heights. The uppermost strand crosses over both others, the bottom strand passes under both others, and the middle strand crosses over one and under the other. The move rearranges their projected crossing order while maintaining this height ordering locally. A triangle of crossings with cyclic over-under requirements cannot be removed by simply applying the pictured Type III move.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ccc}
+\ClosedBraid{2}{2}{1,-1}&\qquad&\ClosedBraid{2}{2}{1,1}\\
+cancellable pair&&noncancellable pair
+\end{tabular}
+\caption{The closures of two superficially similar two-crossing braids are different. The left pair cancels by Type II to an unlink; the right pair is a Hopf link.}
+\end{figure}
+The move rules form a finite local test for a proposed diagram transformation, but a search for an arbitrary transformation can involve a very large number of possible intermediate drawings. An isotopy may initially increase the crossing count before a reduction becomes possible. Thus a diagram with no immediately applicable Type I or II reduction is not necessarily minimal.
+
+\section{An experiment with diagrams}
+Make a closed unknotted loop of string and, while keeping it embedded, draw a diagram with many projected crossings. Label crossings and mark overpasses before attempting to simplify it on paper. Record every move as a change of the local disk rather than as an unexplained redraw. After each move record the crossing count, writhe, and component count. The last quantity should stay constant; the first two generally change. Try the same experiment with a trefoil. If you do not find a simplifying sequence, do not treat this as proof of nontriviality. In Chapter~\ref{ch:color}, we will obtain that proof algebraically.
+
 \exercises
 \begin{enumerate}
 \item Draw the two signs of a Type I curl. Compute their contributions to writhe.
@@ -80,4 +114,7 @@ The difference between writhe and crossing count matters later: an invariant und
 \item Why is keeping the same projection but switching one over-crossing generally not a Reidemeister move?
 \item Draw a complicated unknot by performing five moves on a circle. Exchange diagrams with a classmate and record a simplifying sequence.
 \item Explain what a claimed invariant must do under reflection and why reflection need not preserve it.
+\item Let $v_o=(2,-1)$ and $v_u=(-3,-2)$. Determine the sign, then determine the sign if the understrand direction alone is reversed.
+\item Explain why connecting all four half-edges at every vertex of the Hopf projection produces the wrong component count.
+\item Starting with writhe $-2$, insert three positive Type I curls, one negative curl, and two Type II pairs. Compute the final writhe and change in crossing count.
 \end{enumerate}

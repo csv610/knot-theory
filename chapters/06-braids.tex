@@ -58,6 +58,41 @@ Conjugation slides a portion around the closure. Stabilization adds a strand whi
 The closure of $(\sigma_1\cdots\sigma_{p-1})^q$ is the torus link $T(p,q)$ for positive $p,q$; its induced permutation is a $p$-cycle raised to the $q$th power, giving $\gcd(p,q)$ components. The crossing count of this particular diagram is $q(p-1)$. This need not be minimal because torus knots admit the symmetric description $T(q,p)$: viewing the standard torus as the common boundary of two solid tori in $S^3$ interchanges longitude and meridian.
 The braid index $b(K)$ is the minimum strand count among braids closing to $K$. For a nontrivial two-strand torus knot it is two: one-strand braids are trivial.
 
+\section{The forgetful permutation and pure braids}
+There is a homomorphism from $B_n$ to $S_n$ sending $\sigma_i$ and $\sigma_i^{-1}$ to the adjacent transposition $(i\ i+1)$. The relations of $B_n$ hold for these transpositions: disjoint swaps commute and adjacent swaps satisfy the three-letter braid relation. Since every permutation can be written as adjacent swaps, the homomorphism is surjective. Its kernel is the pure braid group, consisting of braids whose strands return to their original positions. The pure braid $\sigma_1^2$ is nontrivial: its exponent sum equals two, whereas the identity has exponent sum zero. Thus a braid retains more information than a permutation.
+
+The two-strand braid group has only one generator and no relations beyond the group axioms, so $B_2\cong\Z$. In this special case the exponent sum determines the braid. In $B_3$ it does not: $\sigma_1$ and $\sigma_2$ have the same exponent sum but different induced permutations. Even together the exponent sum and permutation are incomplete. For example, $\sigma_1^2\sigma_2^{-2}$ has identity permutation and exponent sum zero; these equal the values for the trivial braid, but its closure has nonzero pairwise linking numbers, so it cannot equal the identity braid.
+
+\section{Explicit simplification certificates}
+A useful representation is a tuple of signed integers. The inverse of a word is obtained by reversing its list and negating each entry. Adjacent opposite integers cancel. If $|i-j|\geq2$, crossings in positions $i,i+1$ and $j,j+1$ affect disjoint coordinates and may commute past one another, even if their signs differ.
+
+\begin{example}[Simplify without guessing]
+For a word in $B_4$,
+\[
+(1,3,-1,3,-3)\ \sim\ (3,1,-1,3,-3)
+\ \sim\ (3,3,-3)\ \sim\ (3).
+\]
+The first change commutes distant generators, the next two cancel inverse pairs. Each step is an equality of braids with the same endpoints. The closure of the simplified braid has three components, since $\sigma_3$ induces the transposition of labels three and four and leaves the first two fixed.
+\end{example}
+
+For $B_3$, write $a=\sigma_1,b=\sigma_2$. The braid relation gives $aba=bab$ and also inverse and mixed-sign identities. For instance $a^{-1}ba=bab^{-1}$ follows by multiplying the basic relation on the left by $a^{-1}$ and on the right by $b^{-1}$. Such consequences can shorten words where no immediate cancellation is visible. Repeatedly applying arbitrary identities without a termination policy can create loops. A reliable computer simplifier must report a verifiable sequence and stop under a defined search limit; an irreducible output under a chosen rewriting strategy is not automatically a shortest or canonical braid word.
+
+\section{When a closure changes its encoding}
+Consider the word $(1,1,1,2)$ in $B_3$. It is the stabilization of the trefoil braid in $B_2$, and its closure is the same oriented trefoil even though the diagram now has four crossings and the writhe is increased from three to four. The canonical diagram surface still has genus one: the numbers of crossings and Seifert circles both increased by one (Chapter~\ref{ch:surfaces}).
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ccc}
+\ClosedBraid{2}{3}{1,1,1}&$\longleftrightarrow$&\ClosedBraid{3}{4}{1,1,1,2}\\
+$\sigma_1^3$&&$\sigma_1^3\sigma_2$
+\end{tabular}
+\caption{A positive Markov stabilization. The additional strand and crossing change the braid representation but not the closed knot type.}
+\end{figure}
+
+Conjugation also changes the representation. If $\beta=uv$, then $u^{-1}\beta u=vu$, so cyclic rotation of a word has the same closure. In contrast, a general rearrangement of letters need not preserve the braid or its closure. Only certified braid equalities and Markov moves justify the assertion. Stabilization is not an equality inside $B_n$; it changes the number of strands. Confusing braid equivalence with equivalence of closures leads to incorrect automated classification.
+
+\section{A computational bridge to topology}
+The companion module \texttt{code/braid\_tools.py} contains a deterministic elementary simplifier and a function for the genus of a braid's canonical Seifert surface when its closure is a knot. It records a certificate step for each inverse cancellation or distant commutation. The module also constructs torus braid words. Try comparing $(\sigma_1\sigma_2)^4$ with a standard presentation of $T(4,3)$: the words have different strand counts and crossing counts, yet the torus description gives equivalent knots. Equality of representation lengths is not required by knot equivalence.
+
 \exercises
 \begin{enumerate}
 \item Simplify $\sigma_1\sigma_2\sigma_1\sigma_2^{-1}\sigma_1^{-1}$ in $B_3$.
@@ -66,4 +101,7 @@ The braid index $b(K)$ is the minimum strand count among braids closing to $K$. 
 \item Find the inverse of $\sigma_1\sigma_2^{-1}\sigma_1^2$.
 \item Draw the closure before and after a stabilization of $\sigma_1^3$.
 \item Write an algorithm to count permutation cycles without constructing a knot diagram.
+\item Explain why $\sigma_1^2\sigma_2^{-2}$ and the trivial three-strand braid have the same permutations but cannot be equal as braids.
+\item Use the simplifier to obtain and verify a legal transformation of $(1,3,-1,3,-3)$. Why can the result not be called a globally shortest representative without further proof?
+\item Prove from the Artin relation that $a^{-1}b^{-1}a=ba^{-1}b^{-1}$ in $B_3$, where $a=\sigma_1,b=\sigma_2$.
 \end{enumerate}

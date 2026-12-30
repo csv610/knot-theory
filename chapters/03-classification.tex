@@ -43,6 +43,47 @@ Cinquefoil $T(2,5)$ & Hopf link $T(2,2)$
 \caption{Closures of odd and even powers of the two-strand generator. Counting cycles of the induced permutation explains why one has one component and the other two.}
 \end{figure}
 
+\section{The two-strand twist family}
+The closure of a two-strand braid with $m$ equal positive crossings is the torus link $T(2,m)$. Label the two top endpoints $1,2$. Each crossing interchanges the positions, so for odd $m$ the closure has one component; for even $m$ it has two. This provides a simple family containing the unknot ($m=1$), the Hopf link ($m=2$), the trefoil ($m=3$), and the cinquefoil ($m=5$). Negative $m$ gives the mirror diagram. The exponent $m$ describes the particular braid, not the number of independent loops in the closure.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{cccc}
+\ClosedBraid{2}{1}{1}&\ClosedBraid{2}{2}{1,1}&\ClosedBraid{2}{3}{1,1,1}&\ClosedBraid{2}{5}{1,1,1,1,1}\\
+$T(2,1)$&$T(2,2)$&$T(2,3)$&$T(2,5)$
+\end{tabular}
+\caption{A family of twist diagrams. Alternating odd/even crossing counts give one/two components for these particular closures.}
+\end{figure}
+
+For odd $m=2k+1>0$, changing $k$ positive crossings to negatives gives a braid with exponent sum $1$, since crossing generators in $B_2$ are powers of a single element. Thus $u(T(2,2k+1))\leq k$. Later, the signature bound supplies the reverse inequality. Notice the logical structure: the constructive crossing changes are already an upper bound even before we know the exact value.
+
+\section{A classification problem has several levels}
+A knot table is not made by simply listing all diagrams. It requires at least three independent tasks:
+\begin{enumerate}
+\item Enumerate representative diagrams with at most a chosen number of crossings.
+\item Decide which represent the same knot under the allowed equivalence (and specify whether mirrors are listed separately).
+\item Determine whether any apparent prime knot is composite and whether each representative realizes its crossing number.
+\end{enumerate}
+A computer may encode diagrams as plane four-valent graphs with crossing choices. Even at a fixed crossing count, many different encodings describe the same diagram after relabeling or changing the choice of starting point. A projection must also have the correct component count; an arbitrary crossing code need not correspond to a planar diagram.
+
+One can prove finiteness of the number of knot types having crossing count at most $N$ without knowing any knot polynomial. For each $c\leq N$, a diagram with $c>0$ crossings has $4c$ half-edges. Pair them into edges in finitely many ways, specifying the cyclic order at every vertex and the overstrand pairing. Only finitely many descriptions exist. Some are not planar, and some describe links rather than knots, but rejecting them can only reduce the finite list. The crossingless unknot completes the count. Finiteness does not give a practical algorithm for recognizing duplicates.
+
+\section{Operations and inequalities}
+Connected sum is analogous to multiplication in several important ways. A diagram constructed from minimal diagrams yields
+\[
+c(K\#J)\leq c(K)+c(J).
+\]
+A crossing-change sequence in the two summands gives $u(K\#J)\leq u(K)+u(J)$. Genus is additive (Chapter~\ref{ch:surfaces}), and Alexander and Jones polynomials multiply. These statements have different proofs; it is not legitimate to infer one simply from another. In particular, additivity of crossing number and of unknotting number for arbitrary knots should not be assumed from the construction alone.
+
+\begin{example}[Prime versus composite]
+A figure-eight diagram has four crossings and the trefoil has three. A diagram for their connected sum has seven crossings. The Jones polynomial provides a lower bound that matches this count: the factor spans are four and three, and polynomial span is additive under multiplication of nonzero Laurent polynomials. Therefore their connected sum has crossing number seven. The conclusion relies on an invariant and not simply on drawing the connected sum.
+\end{example}
+
+\section{Constructive and obstructive reasoning}
+It is useful to organize a problem in an upper-bound and lower-bound table. For the trefoil, one crossing change gives $u\leq1$; Fox tricoloring proves nontriviality, giving $u\geq1$. The three-crossing picture gives $c\leq3$; its Jones polynomial has span three, giving $c\geq3$. A Seifert surface of genus one gives $g\leq1$; nontriviality excludes genus zero. In each case equality follows from independent directions of proof. A student should state which argument supplies which bound. Merely obtaining a plausible number by drawing does not establish minimality.
+
+Knot classification is especially suited to this two-sided methodology. A knot diagram may be complicated, but a short braid word, a smaller spanning surface, or a sequence of crossing changes may reveal structure. Conversely, a carefully chosen invariant can obstruct simplifying beyond a certain point.
+
 \exercises
 \begin{enumerate}
 \item Show $c(K\#J)\leq c(K)+c(J)$ using diagrams. Why does this argument alone not prove equality?
@@ -51,4 +92,7 @@ Cinquefoil $T(2,5)$ & Hopf link $T(2,2)$
 \item Draw a descending diagram with at least three crossings, and describe how it untangles.
 \item Compare the mirror of a connected sum with the connected sum of the mirrors.
 \item Look up the prime knots with at most five crossings in KnotInfo. Record their crossing numbers and genera, noting the convention used for mirrors.
+\item Give an explicit sequence of crossing changes untying $\widehat{\sigma_1^7}$. What upper bound follows?
+\item A knot has a nine-crossing diagram and a Jones polynomial of span seven. State the strongest crossing-number conclusion from only these data.
+\item Identify which minimal crossing counts can be deduced from the two-sided argument for the sum of a trefoil and a figure-eight.
 \end{enumerate}

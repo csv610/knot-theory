@@ -1,0 +1,118 @@
+\chapter{Python Workshop}
+This appendix is a practical companion to the mathematical chapters. Every command is intended to be run from the root of the GitHub repository. Python 3.10 or later is sufficient. No third-party package is required. The complete implementations, including input validation and tests, reside in the \texttt{code/} directory. The fragments here demonstrate use of the actual functions rather than unrelated pseudocode.
+
+\section{Run a first calculation}
+Run the unit tests before the laboratory:
+\begin{verbatim}
+python3 -m unittest discover -s code -v
+python3 code/knotlab.py jones 2 1 1 1
+python3 code/fox.py 2 3 1 1 1
+\end{verbatim}
+The first mathematical program returns the right-handed trefoil's Jones polynomial in two variables: the $A$ form and the equivalent $t=A^{-4}$ form. The Fox program returns the integer arc matrix, field rank, nine total colorings, six nonconstant colorings and determinant three. A result reported in the $A$ variable can be compared without any fractional exponents.
+
+For interactive experiments, put the directory containing the modules on the Python import path. On a Unix-like shell, including macOS or Linux, one can run \texttt{PYTHONPATH=code python3} from the repository root. On other systems, start Python in the \texttt{code/} directory.
+
+\section{Lab 1: exact color counts and knot determinants}
+\begin{verbatim}
+from fox import (fox_system, arc_coloring_count,
+                 transfer_coloring_count, knot_determinant)
+
+n, word = 3, (1, -2, 1, -2)
+system = fox_system(n, word)
+print(system.matrix)
+for p in (2, 3, 5, 7):
+    count = arc_coloring_count(n, word, p)
+    assert count == transfer_coloring_count(n, word, p)
+    print(p, count)
+print(knot_determinant(n, word))
+\end{verbatim}
+The expected prime/count pairs are $(2,2),(3,3),(5,25),(7,7)$. A nonconstant coloring occurs only for the prime five. The determinant is five, consistent with this calculation. For composite moduli, use the original enumeration function \texttt{coloring\_count} from \texttt{knotlab} on small braids; the rank routine intentionally rejects them. Repeat for the trefoil and compare.
+
+\section{Lab 2: an elementary braid certificate}
+\begin{verbatim}
+from braid_tools import simplify, verify_certificate
+from knotlab import jones
+
+n, original = 4, (1, 3, -1, 3, -3)
+short, steps = simplify(n, original)
+for step in steps:
+    print(step.move, step.position, step.after)
+assert verify_certificate(n, original, steps, short)
+assert jones(n, original) == jones(n, short)
+print(short)
+\end{verbatim}
+The certificate proves equality of these braids, whereas the polynomial comparison merely checks a necessary consequence. Try an example that the simplifier cannot shorten. Explain why this failure does not certify minimality, and add a separate test for a legal braid relation.
+
+\section{Lab 3: construct a Jones polynomial from states}
+\begin{verbatim}
+from polynomial_lab import state_histogram
+from knotlab import (add, delta_power,
+                     monomial_shift, bracket, jones)
+
+n = 3
+word = (1, -2, 1, -2)
+counts = state_histogram(n, word)
+raw = {}
+for (weight, circles), multiplicity in counts.items():
+    contribution = monomial_shift(
+        delta_power(circles - 1), weight, multiplicity)
+    raw = add(raw, contribution)
+assert sum(counts.values()) == 2 ** len(word)
+assert raw == bracket(n, word)
+assert raw == jones(n, word)  # writhe is zero here
+print(sorted(raw.items()))
+\end{verbatim}
+Compare the counts with the table in Chapter~\ref{ch:jones}. Change to the trefoil word; the last assertion no longer holds because writhe is three. Instead multiply the raw bracket by the appropriate signed monomial.
+
+\section{Lab 4: compare three polynomial constructions}
+\begin{verbatim}
+from polynomial_lab import (torus_alexander,
+    conway_from_alexander, homfly_two, homfly_conway,
+    homfly_jones_a)
+from knotlab import jones
+
+for m in (1, 3, 5, 7):
+    delta = torus_alexander(2, m)
+    conway = conway_from_alexander(delta)
+    homfly = homfly_two(m)
+    assert conway == homfly_conway(homfly)
+    assert homfly_jones_a(homfly) == jones(2, (1,)*m)
+    print(m, delta, conway, homfly)
+\end{verbatim}
+The Alexander calculation uses a polynomial quotient, the HOMFLY-PT calculation a skein recurrence, and the direct Jones computation a state sum. Their agreement at specializations is evidence of consistent conventions. The routines are intentionally limited in scope: \texttt{homfly\_two} is not a general HOMFLY-PT calculation for arbitrary braid words, and its Jones specialization rejects negative powers of $z$ rather than simplifying rational functions.
+
+\section{Lab 5: geometry and diagram dependence}
+\begin{verbatim}
+from geometry_lab import torus_curve, rotate
+from geometry_lab import projected_crossings
+
+points = torus_curve(2, 3, samples=200)
+for ax, ay in ((0.61, 0.37), (1.05, 0.23)):
+    crossings = projected_crossings(rotate(points, ax, ay))
+    print(len(crossings), sum(c.sign for c in crossings))
+\end{verbatim}
+If a nearly degenerate projection is rejected, choose another direction. The program performs numerical calculations on a sampled polygon; it does not certify isotopy to the exact smooth torus curve. The printed quantities are the crossing count and writhe of the selected projection. They are not invariants of the represented knot.
+
+\section{Lab 6: a reproducible experiment}
+\begin{verbatim}
+from experiments import experiment
+
+report = experiment(3, 4)
+for name in ("words_examined", "knot_words",
+             "distinct_jones_polynomials",
+             "color_bins_split_by_jones"):
+    print(name, report[name])
+for record in report["bins"]:
+    print(record)
+\end{verbatim}
+The program examines 256 words and finds 160 one-component closures, grouped into four distinct Jones polynomials. The coloring counts group the words into three bins and the Jones polynomial splits one of those bins. These are counts of encodings and invariant classes, not a census of knots. The JSON output makes it straightforward to reproduce or extend the experiment.
+
+\section{Exercises for the workshop}
+\begin{enumerate}
+\item Identify the first integer modulus for which the brute-force algorithm becomes noticeably slower than the rank method on a small braid. Measure runtime, using identical input and a prime modulus.
+\item Add a test for determinant invariance under positive and negative stabilization of the figure-eight.
+\item Build a table of $T(2,m)$ for positive odd $m\leq9$: determinant, Alexander polynomial, Jones polynomial, canonical genus and crossing lower bound.
+\item Use the state histogram to calculate the bracket of the Hopf link by hand and verify it with the program.
+\item Record two braid words with identical color counts but different Jones polynomials from the experiment. Explain which conclusions follow.
+\item Compare two numerical projections of the same sampled $T(2,3)$ curve. If the counts differ, explain why this is consistent with Reidemeister's theorem.
+\end{enumerate}

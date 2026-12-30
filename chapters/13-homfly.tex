@@ -73,6 +73,55 @@ Thus the two-variable invariant contains both one-variable invariants under spec
 \section{Where polynomial ideas lead}
 Other diagrammatic invariants include the two-variable Kauffman polynomial, which is distinct from the one-variable Kauffman bracket despite the related name. Khovanov homology assigns graded algebraic groups to a diagram, and its graded Euler characteristic recovers a normalized Jones polynomial (with convention-dependent normalization). This illustrates categorification: replace a number or polynomial by richer algebraic data whose shadow is the older invariant. These topics provide paths toward advanced topology, representation theory and research.
 
+\section{A recurrence for every two-strand torus closure}
+Let $P_m=P_{\widehat{\sigma_1^m}}(a,z)$ for any integer $m$. Resolve one positive crossing in a diagram with one extra positive crossing followed by a word of exponent $m-1$. Changing the selected crossing gives exponent $m-2$; oriented smoothing gives exponent $m-1$. The skein relation yields
+\[
+aP_m-a^{-1}P_{m-2}=zP_{m-1},
+\qquad
+P_m=a^{-2}P_{m-2}+a^{-1}zP_{m-1}.
+\]
+This relation remains valid for every integer exponent, because the new positive crossing can be placed in front of any word representing exponent $m-1$. The base cases are $P_1=1$ (unknot) and $P_0=(a-a^{-1})/z$ (two-component unlink). For negative powers solve the recurrence backward:
+\[
+P_{m-2}=a^2P_m-azP_{m-1}.
+\]
+This gives a linear recurrence over the Laurent polynomial ring. It computes a whole family of HOMFLY-PT polynomials using two previous terms rather than expanding $2^{|m|}$ bracket states. Each step can still increase the number of monomials, so runtime depends on output size.
+
+\begin{example}[Cinquefoil]
+The Hopf and trefoil calculations supply $P_2$ and $P_3$. Applying the recurrence twice gives
+\begin{align*}
+P_4&=a^{-3}(z^3+3z)+a^{-4}(a-a^{-1})z^{-1}-a^{-5}z,\\
+P_5&=a^{-4}(z^4+4z^2+3)-a^{-6}(z^2+2).
+\end{align*}
+Specialize $a=1$: $P_5(1,z)=1+3z^2+z^4$, agreeing with Chapter~\ref{ch:alexander}. The companion program calculates these terms exactly through sparse bivariate polynomial arithmetic. This provides a clear example of how the definition becomes an algorithm.
+\end{example}
+
+\section{A worked skein calculation for the figure-eight}
+Let $a_1=\sigma_1$ and $b_1=\sigma_2$ (the subscript avoids confusing these generators with the polynomial variable $a$). The figure-eight braid is $a_1b_1^{-1}a_1b_1^{-1}$. Switch the first crossing to negative. The resulting word is
+\[
+a_1^{-1}b_1^{-1}a_1b_1^{-1}
+=b_1a_1^{-1}b_1^{-2}.
+\]
+The identity follows from the Artin relation. Cyclically rotating the right-hand word gives $a_1^{-1}b_1^{-1}$, the negative double stabilization of a one-strand braid. Its closure is an unknot.
+
+Smoothing the first crossing instead gives $b_1^{-1}a_1b_1^{-1}$. Cyclic rotation yields $a_1b_1^{-2}$, and conjugating by the three-strand half-twist interchanges generators. Then a further rotation puts the sole $\sigma_2$ last, allowing destabilization to $\sigma_1^{-2}$. Thus the smoothing is a negative Hopf link. The skein relation is
+\[
+aP_{4_1}-a^{-1}=zP_{-2}.
+\]
+The backward recurrence gives $P_{-1}=1$ and $P_{-2}=a^2(a-a^{-1})/z-az$. Hence
+\[
+P_{4_1}=a^2+a^{-2}-1-z^2.
+\]
+Check both specializations: $P_{4_1}(1,z)=1-z^2$ gives $\Delta=3-t-t^{-1}$, and $P_{4_1}(t^{-1},t^{1/2}-t^{-1/2})=t^2-t+1-t^{-1}+t^{-2}$. We have recovered both earlier calculations via oriented skein recursion, an independent verification of their signs and normalization.
+
+\section{Skein recursion and mirror images}
+The mirror operation exchanges $L_+$ and $L_-$. Substituting $a^{-1}$ for $a$ and $-z$ for $z$ in the skein relation, then multiplying by $-1$, restores the relation with the crossing signs exchanged. By uniqueness and the unknot normalization,
+\[
+P_{\overline L}(a,z)=P_L(a^{-1},-z).
+\]
+It follows that the figure-eight expression above is unchanged under the mirror substitution, and that the trefoil has distinct mirror polynomials.
+
+A general skein algorithm must specify how it chooses crossings. If it blindly replaces positive by negative crossings and negative by positive crossings, it can return immediately to a previous problem. One common theoretical termination strategy chooses basepoints and aims for a descending diagram: switching a crossing that is encountered incorrectly reduces the number of such crossings for the fixed traversal, while the smoothing branch reduces total crossing count. The precise recursive structure must account for components and basepoint conventions. A program that only handles two-strand torus closures, as ours deliberately does, is not a general HOMFLY-PT engine; the recurrence is exact on its stated input family.
+
 \exercises
 \begin{enumerate}
 \item Recalculate $P_H$ by changing one crossing and smoothing it.
@@ -81,4 +130,7 @@ Other diagrammatic invariants include the two-variable Kauffman polynomial, whic
 \item Verify that $P_T(1,z)=1+z^2$ and recover $\Delta_T$.
 \item Explain the distinction between a smoothing in an oriented skein relation and an arbitrary bracket smoothing.
 \item Explain why $P_K=P_J$ implies equality of their Jones and Conway polynomials, but the converse is not implied by specialization.
+\item Use the backward recurrence to calculate $P_{-1}$ and $P_{-2}$ explicitly.
+\item Verify the cinquefoil recurrence and specialize the result to $a=1$. Compare to the Alexander conversion.
+\item Prove the HOMFLY-PT mirror identity using uniqueness and the skein relation. Check it against the negative trefoil.
 \end{enumerate}

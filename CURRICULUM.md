@@ -60,3 +60,7 @@ Each assignment should include at least one reasoning question; code and picture
 ## Deliberate scope decisions
 
 The recurring examples (unknot, trefoil, figure-eight, Hopf and Borromean links) permit students to cross-check the same object using several independent methods. Polynomial chapters derive, rather than merely quote, the invariants: matrix determinant, smoothing-state sum with writhe normalization, and oriented skein recursion. Optional advanced theorems are marked as such. The draft is a concise text rather than a 300-page advanced monograph; future expansion should deepen examples, solutions, general diagram-code algorithms, and a subject index before formal publication.
+
+## Expanded edition
+
+The sixteen-chapter structure is retained. Each chapter now has additional derivations, worked examples, concrete comparisons, and targeted exercises. The companion code adds independent Fox matrix and transfer algorithms, verifiable braid reductions, exact torus polynomial and two-strand skein recurrences, numerical geometry, and finite computational experiments. Appendix D connects these programs to six guided workshops. The deeper geometric theorems remain referenced rather than fully proved.

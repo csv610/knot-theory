@@ -43,6 +43,35 @@ A sensible identification workflow is to first check component number and linkin
 
 A theorem that the complement determines a knot (Gordon--Luecke) concerns homeomorphism of knot complements in $S^3$, with appropriate orientation for distinguishing mirrors. It does not say a single presentation of a group or a list of numerical invariants completely classifies knots. Recognizing which hypotheses a theorem uses is part of sound mathematical practice.
 
+\section{Signature without eigenvalue approximation}
+Sylvester's law of inertia says that real congruence transformations preserve the numbers of positive, negative, and zero entries of a diagonalized symmetric form. This lets us calculate signatures by exact row-and-column operations instead of numerical eigenvalue estimates. For a $2\times2$ symmetric matrix
+\[
+S=\begin{pmatrix}a&b\\b&d\end{pmatrix},
+\]
+with $a\ne0$, complete the square:
+\[
+a x^2+2bxy+d y^2
+=a(x+\tfrac ba y)^2+(d-\tfrac{b^2}{a})y^2.
+\]
+The two coefficients give the inertia. If $a=0$ and $b\ne0$, the determinant is $-b^2<0$, so one eigenvalue is positive and one negative. If $a=b=0$, the inertia follows from $d$ and a zero direction. This is sufficient for the genus-one examples and can be extended using block pivots.
+
+\begin{example}[A nondefinite form]
+For the matrix $V=\begin{pmatrix}2&0\\-1&-1\end{pmatrix}$, the symmetric form is $\begin{pmatrix}4&-1\\-1&-2\end{pmatrix}$. The second square coefficient is $-2-1/4=-9/4$. Its signature is zero and its determinant is $-9$. Thus such a form can have substantial determinant but no signature obstruction to slice genus. The Alexander determinant is $-2+5t-2t^2$, so its normalized symmetric polynomial is $5-2(t+t^{-1})$. This is an algebraic worked example; assigning that matrix to a specific named knot would require a geometric construction of the corresponding surface.
+\end{example}
+
+\section{Symmetry of the figure-eight via braids}
+The mirror of $(\sigma_1\sigma_2^{-1})^2$ is $(\sigma_1^{-1}\sigma_2)^2$. In $B_3$ the half-twist $\Delta=\sigma_1\sigma_2\sigma_1$ interchanges $\sigma_1$ and $\sigma_2$ by conjugation; this follows from the braid relation. Conjugating the mirror by $\Delta$ gives $(\sigma_2^{-1}\sigma_1)^2$. A cyclic rotation of the latter word gives $(\sigma_1\sigma_2^{-1})^2$. Conjugation leaves a braid closure unchanged, so the figure-eight is equivalent to its mirror. This is a genuine equivalence certificate, not just a comparison of symmetric polynomial values.
+
+\section{A hierarchy of information}
+Compare the following tests for a single pair of knots. Component count is the least expensive but is constant on all knots. Fox colorability modulo a single prime is a binary test; the determinant contains the answer for every prime. Alexander polynomial yields the determinant by evaluation but can contain more information in its coefficients. The Jones polynomial is a different kind of invariant and distinguishes mirror trefoils, whereas their equal Alexander polynomials do not. HOMFLY-PT specializes to Jones and Conway, so equality of HOMFLY-PT implies equality of both specializations. Invariants not related by specialization need not form a total order of discriminatory power.
+
+The distinction between an invariant and a complete invariant also matters in computational clustering. Two knots falling in the same polynomial bin are candidates for closer examination. They must not be automatically relabeled as duplicates. A verified diagram equivalence, a matching canonical representation from a proven recognition algorithm, or a suitable complete mathematical classification is required.
+
+\section{A worked comparison with several bounds}
+The cinquefoil $T(2,5)$ and figure-eight have determinant five, so a determinant-only comparison fails. Their Alexander polynomials have respective breadths four and two, and canonical surfaces give matching genus bounds two and one. Thus genus alone now distinguishes them. Their Jones polynomial spans also differ by crossing minimality for the two standard reduced alternating diagrams. This example emphasizes that agreement of one inexpensive numerical invariant can be resolved by a targeted stronger test rather than by computing every possible invariant.
+
+A similar workflow can rule out proposed classifications without naming the actual knot. If an unknown diagram produces a nonconstant coloring modulo three, it cannot be an unknot. If its Jones polynomial has span seven, it cannot have a diagram with six crossings. If the signature is four in absolute value, the genus and unknotting number are each at least two. These are useful conclusions even when a table lookup or a successful equivalence sequence is unavailable.
+
 \exercises
 \begin{enumerate}
 \item Use the Jones polynomial to prove the chirality of the trefoil.
@@ -51,4 +80,7 @@ A theorem that the complement determines a knot (Gordon--Luecke) concerns homeom
 \item Deduce genus and unknotting-number lower bounds for a knot of signature $-6$.
 \item Verify the Jones span of $P(t)P(t^{-1})$ and $P(t)^2$.
 \item Explain why the fact that two knots have determinant nine is insufficient to prove they are equivalent.
+\item Compute the signature of $\begin{pmatrix}3&2\\2&1\end{pmatrix}$ by completing the square.
+\item Why does the braid-conjugation argument for the figure-eight establish more than symmetry of its Jones polynomial?
+\item Find a pair from the chapter with equal determinant but different genus, and identify the additional calculation that separates them.
 \end{enumerate}
